@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Echt jetzt? — Tests, die treffen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a0d;
+  --ink:#f4efe9;
+  --muted:#9a9298;
+  --line:rgba(244,239,233,.12);
+  --accent:#d4a04c;
+  --accent-soft:rgba(212,160,76,.14);
+  --card:rgba(255,255,255,.035);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
+  position:relative;
+  transition:background .8s ease;
+}
+/* grain overlay */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* ambient glow */
+.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.4;z-index:0;transition:background .8s ease;pointer-events:none}
+.glow.a{width:340px;height:340px;top:-120px;right:-100px;background:var(--accent-soft)}
+.glow.b{width:300px;height:300px;bottom:-120px;left:-110px;background:var(--accent-soft)}
+
+.wrap{position:relative;z-index:2;max-width:620px;margin:0 auto;padding:0 22px;min-height:100vh;display:flex;flex-direction:column}
+
+/* ---------- HOME ---------- */
+.home{padding-top:64px;padding-bottom:48px;animation:rise .7s ease both}
+.kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:18px}
+.home h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(40px,12vw,68px);line-height:.96;letter-spacing:-.02em;margin-bottom:18px}
+.home h1 em{font-style:italic;color:var(--accent);transition:color .8s ease}
+.home .lede{color:var(--muted);font-size:16px;line-height:1.55;max-width:420px;margin-bottom:42px}
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:18px;padding:22px 22px;
+  background:var(--card);cursor:pointer;overflow:hidden;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+.card:active{transform:scale(.985)}
+.card .num{font-family:'Fraunces',serif;font-style:italic;font-size:13px;color:var(--muted)}
+.card h2{font-family:'Fraunces',serif;font-weight:600;font-size:25px;letter-spacing:-.01em;margin:6px 0 6px}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.45}
+.card .bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px}
+.card .arrow{position:absolute;right:20px;top:24px;font-size:20px;color:var(--muted);transition:transform .25s ease,color .25s ease}
+.card:active .arrow{transform:translateX(4px)}
+
+.foot{margin-top:40px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:22px}
+
+/* ---------- QUIZ ---------- */
+.screen{display:none;flex:1;flex-direction:column;padding-top:26px;padding-bottom:40px}
+.screen.active{display:flex;animation:rise .5s ease both}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.back{background:none;border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;transition:border-color .2s}
+.back:active{border-color:var(--accent)}
+.count{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.progress{height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-bottom:40px}
+.progress span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .4s cubic-bezier(.22,1,.36,1)}
+
+.qtitle{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,7vw,36px);line-height:1.14;letter-spacing:-.015em;margin-bottom:34px;min-height:120px;display:flex;align-items:flex-end}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{
+  text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:15px;padding:18px 20px;font-size:15.5px;font-weight:500;line-height:1.35;
+  cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease;
+  font-family:'Manrope',sans-serif;
+}
+.opt:active{transform:scale(.98)}
+.opt.pick{border-color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- RESULT ---------- */
+.result{padding-top:50px;text-align:center}
+.result .rk{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:22px}
+.scorering{width:150px;height:150px;margin:0 auto 28px;position:relative}
+.scorering svg{transform:rotate(-90deg)}
+.scorering .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:42px}
+.result h2{font-family:'Fraunces',serif;font-weight:600;font-style:italic;font-size:clamp(30px,9vw,46px);line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
+.result .verdict{color:var(--ink);opacity:.92;font-size:16.5px;line-height:1.6;text-align:left;border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin-bottom:24px}
+.result .support{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.55;color:var(--ink);text-align:left;margin-bottom:30px}
+.result .support b{color:var(--accent)}
+.actions{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.btn{border:none;border-radius:14px;padding:17px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;transition:transform .18s ease,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:#161015}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.q-anim{animation:rise .4s ease both}
+</style>
+</head>
+<body>
+<div class="glow a"></div>
+<div class="glow b"></div>
+<div class="wrap">
+
+  <!-- HOME -->
+  <section class="home" id="home">
+    <div class="kicker">Selbsttest · keine Likes, nur Wahrheit</div>
+    <h1>Wie ehrlich<br>bist du zu <em>dir</em>?</h1>
+    <p class="lede">Fünf Tests, die nicht nett tun. Beantworte sie allein, ohne dich zu beobachten. Niemand sieht dein Ergebnis außer dir.</p>
+    <div class="cards" id="cards"></div>
+    <div class="foot">
+      Diese Tests sind keine Diagnose und ersetzen keine professionelle Hilfe.<br>
+      Sie sind ein Anstoß zum Nachdenken — mehr nicht, aber auch nicht weniger.
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz">
+    <div class="topbar">
+      <button class="back" onclick="goHome()">←</button>
+      <div class="count" id="count">Frage 1 / 15</div>
+    </div>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="qtitle" id="qtitle"></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="resultScreen">
+    <div class="result">
+      <div class="rk" id="rTopic">Ergebnis</div>
+      <div class="scorering">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="66" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"></circle>
+          <circle id="ring" cx="75" cy="75" r="66" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="414" stroke-dashoffset="414" style="transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)"></circle>
+        </svg>
+        <div class="val" id="rVal">0%</div>
+      </div>
+      <h2 id="rTitle"></h2>
+      <div class="verdict" id="rVerdict"></div>
+      <div class="support" id="rSupport"></div>
+      <div class="actions">
+        <button class="btn primary" onclick="shareResult()">Ergebnis teilen</button>
+        <button class="btn ghost" onclick="restart()">Nochmal</button>
+        <button class="btn ghost" onclick="goHome()">Anderer Test</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   DATEN — hier stehen alle Quizzes.
+   Jede Frage: { q: "Frage", a: [["Antwort", Punkte], ...] }
+   Punkte 0–3. Max pro Quiz = 15 × 3 = 45.
+   ============================================================ */
+const QUIZZES = [
+{
+  id:"alkohol",
+  title:"Alkohol",
+  teaser:"Wie ehrlich ist deine Beziehung zum Trinken — wirklich?",
+  accent:"#d4a04c", soft:"rgba(212,160,76,.14)",
+  questions:[
+    {q:"Wie oft trinkst du Alkohol?",a:[["Selten bis nie",0],["1–2× im Monat",1],["1–2× die Woche",2],["Fast täglich",3]]},
+    {q:"Wie viele Gläser sind ein „normaler” Abend für dich?",a:[["Eins, wenn überhaupt",0],["Zwei bis drei",1],["Vier bis fünf",2],["Ich zähle nicht mehr",3]]},
+    {q:"Trinkst du manchmal allein, ohne Anlass?",a:[["Nie",0],["Sehr selten",1],["Kommt vor",2],["Regelmäßig",3]]},
+    {q:"Trinkst du, um runterzukommen oder etwas wegzudrücken?",a:[["Nein",0],["Selten",1],["Öfter, als ich zugebe",2],["Das ist der Hauptgrund",3]]},
+    {q:"Hast du dir schon vorgenommen, weniger zu trinken?",a:[["Nie nötig gewesen",0],["Einmal kurz",1],["Mehrmals",2],["Ständig — klappt nie",3]]},
+    {q:"Wie fühlst du dich am Morgen danach?",a:[["Normal",0],["Etwas müde",1],["Schuldig oder leer",2],["Ich will mich nicht erinnern",3]]},
+    {q:"Hat dich jemand schon auf dein Trinken angesprochen?",a:[["Nie",0],["Im Spaß",1],["Ja, ernst gemeint",2],["Mehrere Menschen",3]]},
+    {q:"Trinkst du mehr, wenn es dir schlecht geht?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Immer",3]]},
+    {q:"Verheimlichst du, wie viel du trinkst?",a:[["Nie",0],["Selten",1],["Manchmal",2],["Eigentlich immer",3]]},
+    {q:"Wie wäre ein Monat komplett ohne Alkohol für dich?",a:[["Problemlos",0],["Ungewohnt",1],["Schwer",2],["Kaum vorstellbar",3]]},
+    {q:"Hast du wegen Alkohol schon etwas verpasst oder vergessen?",a:[["Nie",0],["Einmal",1],["Ein paar Mal",2],["Häufiger",3]]},
+    {q:"Was passiert, wenn auf einer Feier kein Alkohol da ist?",a:[["Egal",0],["Schade, aber ok",1],["Ich werde unruhig",2],["Ich gehe oder besorge welchen",3]]},
+    {q:"Trinkst du schneller, wenn niemand zusieht?",a:[["Nein",0],["Vielleicht",1],["Ja",2],["Definitiv",3]]},
+    {q:"Denkst du tagsüber ans nächste Glas?",a:[["Nie",0],["Selten",1],["Manchmal",2],["Oft",3]]},
+    {q:"Wenn du ganz ehrlich bist: hast du es noch im Griff?",a:[["Komplett",0],["Meistens",1],["Manchmal nicht",2],["Ehrlich? Nein",3]]}
+  ],
+  results:[
+    {max:11,title:"Du hast es im Griff",verdict:"Alkohol spielt in deinem Leben eine Nebenrolle, keine Hauptrolle. Du trinkst, wenn du willst — nicht, weil du musst. Das ist die gesündeste Beziehung, die man zu Alkohol haben kann. Behalt das Gefühl im Kopf, denn es ist leichter zu verlieren, als man denkt.",support:""},
+    {max:22,title:"Ein leises Muster",verdict:"Noch ist nichts außer Kontrolle, aber ein paar deiner Antworten zeigen ein Muster: Du greifst zum Glas, wenn etwas drückt. Das ist menschlich — aber es ist auch genau der Punkt, an dem aus Gewohnheit Abhängigkeit wird. Achte darauf, ob das Trinken Probleme löst oder nur verschiebt.",support:""},
+    {max:33,title:"Hier wird's ehrlich",verdict:"Viele deiner Antworten deuten darauf hin, dass Alkohol mehr Raum einnimmt, als dir lieb ist. Das Verheimlichen, das Trinken gegen Gefühle, das „im Griff haben wollen” — das sind keine Kleinigkeiten. Das ist kein Urteil über dich als Mensch. Aber es ist ein Signal, das du nicht überhören solltest.",support:"<b>Wenn du willst, dass sich was ändert:</b> Du musst das nicht allein lösen. In Deutschland erreichst du die Sucht & Drogen Hotline kostenlos unter 01806 313031, anonym und ohne Bewertung."},
+    {max:45,title:"Zeit, hinzusehen",verdict:"Deine Antworten zeichnen ein deutliches Bild — und ein Teil von dir wusste das vermutlich schon, bevor du diesen Test gemacht hast. Das braucht Mut zuzugeben. Du bist kein schlechter Mensch und nicht schwach. Sucht ist eine Krankheit, kein Charakterfehler. Aber sie wird selten von allein besser.",support:"<b>Bitte hol dir Unterstützung.</b> Die Sucht & Drogen Hotline (01806 313031) ist kostenlos, anonym und rund um die Uhr da. Der erste Anruf ist der schwerste — und der wichtigste."}
+  ]
+},
+{
+  id:"rauchen",
+  title:"Rauchen",
+  teaser:"Was die Zigarette wirklich für dich ist.",
+  accent:"#c75c3a", soft:"rgba(199,92,58,.15)",
+  questions:[
+    {q:"Wie viel rauchst du am Tag?",a:[["Gar nicht / nur selten",0],["Ein paar wenige",1],["Eine halbe Schachtel",2],["Eine Schachtel oder mehr",3]]},
+    {q:"Wann brauchst du die erste Zigarette?",a:[["Brauche keine",0],["Irgendwann am Tag",1],["Nach dem Essen / Kaffee",2],["Direkt nach dem Aufwachen",3]]},
+    {q:"Was fühlst du beim Rauchen wirklich?",a:[["Nicht viel",0],["Kurze Pause",1],["Beruhigung, Erleichterung",2],["Erst dann fühle ich mich „normal”",3]]},
+    {q:"Rauchst du, wenn du gestresst bist?",a:[["Nein",0],["Manchmal",1],["Meistens",2],["Stress = Zigarette, automatisch",3]]},
+    {q:"Hast du schon versucht aufzuhören?",a:[["Nie geraucht / nie nötig",0],["Einmal kurz",1],["Mehrmals",2],["Oft — es hält nie",3]]},
+    {q:"Wie fühlt es sich an, ohne Zigaretten dazustehen?",a:[["Egal",0],["Etwas unruhig",1],["Nervös",2],["Panisch, ich besorge welche",3]]},
+    {q:"Rauchst du auch, wenn du eigentlich gar keine Lust hast?",a:[["Nie",0],["Selten",1],["Oft",2],["Ständig, aus Gewohnheit",3]]},
+    {q:"Was denkst du, wenn du an die gesundheitlichen Folgen denkst?",a:[["Betrifft mich kaum",0],["Verdränge ich",1],["Macht mir Angst",2],["Ich will nicht dran denken",3]]},
+    {q:"Rauchst du heimlich oder verharmlost du, wie viel?",a:[["Nein",0],["Manchmal",1],["Öfter",2],["Eigentlich immer",3]]},
+    {q:"Womit verbindest du das Rauchen am stärksten?",a:[["Mit nichts Besonderem",0],["Mit Pausen",1],["Mit Gefühlen / Einsamkeit",2],["Es füllt eine Leere",3]]},
+    {q:"Wie reagierst du, wenn jemand dich ums Aufhören bittet?",a:[["Hab keinen Anlass",0],["Denke kurz drüber nach",1],["Werde defensiv",2],["Ignoriere es",3]]},
+    {q:"Gibt dir das Rauchen das Gefühl von Kontrolle?",a:[["Nein",0],["Vielleicht",1],["Ja, ein bisschen",2],["Es ist das Einzige, das mir gehört",3]]},
+    {q:"Wie oft denkst du an die nächste Zigarette?",a:[["Nie",0],["Selten",1],["Mehrmals am Tag",2],["Ständig im Hinterkopf",3]]},
+    {q:"Was würdest du verlieren, wenn du aufhörst?",a:[["Nichts",0],["Eine Gewohnheit",1],["Meinen Ruhepol",2],["Einen Teil von mir",3]]},
+    {q:"Ehrlich: rauchst du, weil du willst — oder weil du musst?",a:[["Weil ich will",0],["Eher will",1],["Eher muss",2],["Ich muss",3]]}
+  ],
+  results:[
+    {max:11,title:"Locker dabei",verdict:"Die Zigarette hat keine Macht über dich. Du rauchst — wenn überhaupt — aus Lust, nicht aus Zwang. Das ist die Position, von der aus Aufhören noch leicht ist, falls du je willst. Der Körper vergisst schnell, wenn er gar nicht erst gewöhnt wird.",support:""},
+    {max:22,title:"Mehr Gewohnheit als Genuss",verdict:"Das Rauchen ist bei dir schon mit Routinen verknüpft — Kaffee, Pause, Stress. Noch ist es kontrollierbar, aber genau diese Verknüpfungen sind es, die das Aufhören später schwer machen. Frag dich ehrlich: rauchst du noch, weil es dir gefällt, oder weil der Moment es „verlangt”?",support:""},
+    {max:33,title:"Die Zigarette führt",verdict:"Deine Antworten zeigen, dass das Rauchen mehr ist als eine Angewohnheit — es ist ein Werkzeug gegen Stress, Leere oder Gefühle geworden. Das ist der Punkt, an dem Nikotin nicht mehr nur körperlich bindet, sondern emotional. Das macht es schwerer, aber nicht unmöglich.",support:"<b>Falls du aufhören willst:</b> Die BZgA-Telefonberatung zur Rauchentwöhnung ist kostenlos unter 0800 8 313131 erreichbar — ohne Druck, nur Unterstützung."},
+    {max:45,title:"Es hat dich",verdict:"Ein großer Teil von dir weiß, dass es nicht mehr deine Entscheidung ist, sondern die der Zigarette. Das letzte Antwortmuster — „ein Teil von mir”, „ich muss” — sagt viel. Das ist keine Schwäche. Nikotin ist eine der hartnäckigsten Abhängigkeiten überhaupt. Du hast es nicht versagt — die Substanz ist einfach stark.",support:"<b>Du musst da nicht allein durch.</b> Die kostenlose Rauchfrei-Beratung der BZgA (0800 8 313131) hilft dir, einen realistischen Plan zu machen. Rückfälle gehören dazu — sie sind kein Scheitern."}
+  ]
+},
+{
+  id:"liebe",
+  title:"Liebe",
+  teaser:"Wie du wirklich liebst — und wovor du dich versteckst.",
+  accent:"#c8546b", soft:"rgba(200,84,107,.15)",
+  questions:[
+    {q:"Was passiert, wenn dir jemand zu nah kommt?",a:[["Ich lasse es zu",0],["Ich genieße es vorsichtig",1],["Ich werde unruhig",2],["Ich ziehe mich zurück",3]]},
+    {q:"Wie gehst du mit „Ich liebe dich” um?",a:[["Sage es ehrlich",0],["Brauche etwas Zeit",1],["Es fällt mir schwer",2],["Ich kann es kaum aussprechen",3]]},
+    {q:"Was glaubst du tief drin über dich in einer Beziehung?",a:[["Ich bin liebenswert",0],["Meistens schon",1],["Ich bin schwer zu lieben",2],["Irgendwann gehen alle",3]]},
+    {q:"Wie reagierst du auf Streit?",a:[["Wir reden es aus",0],["Ich brauche kurz Abstand",1],["Ich mache dicht",2],["Ich denke ans Schlussmachen",3]]},
+    {q:"Klammerst du oder stößt du weg?",a:[["Weder noch",0],["Mal so, mal so",1],["Ich klammere",2],["Ich stoße weg, bevor es weh tut",3]]},
+    {q:"Was machst du, wenn jemand sich nicht meldet?",a:[["Bleibe ruhig",0],["Werde leicht nervös",1],["Denke, ich hab was falsch gemacht",2],["Spirale aus Angst",3]]},
+    {q:"Wie ehrlich zeigst du, wie es dir wirklich geht?",a:[["Ganz offen",0],["Ziemlich",1],["Nur ein Teil",2],["Ich verstecke das Echte",3]]},
+    {q:"Bleibst du in Beziehungen, die dir nicht guttun?",a:[["Nein",0],["Selten",1],["Schon mal",2],["Immer wieder",3]]},
+    {q:"Was glaubst du, musst du tun, um geliebt zu werden?",a:[["Einfach ich sein",0],["Mich etwas anstrengen",1],["Mich anpassen",2],["Mich aufgeben",3]]},
+    {q:"Wie fühlt sich Alleinsein für dich an?",a:[["Friedlich",0],["Okay",1],["Schwer auszuhalten",2],["Wie Versagen",3]]},
+    {q:"Vertraust du, dass jemand bleibt?",a:[["Ja",0],["Meistens",1],["Schwer",2],["Nie ganz",3]]},
+    {q:"Was wiederholt sich in deinen Beziehungen?",a:[["Nichts Auffälliges",0],["Kleine Muster",1],["Dieselben Enttäuschungen",2],["Immer derselbe Schmerz",3]]},
+    {q:"Wenn jemand dich wirklich gut behandelt — was denkst du?",a:[["Das tut gut",0],["Schön, ungewohnt",1],["Was will der wirklich?",2],["Das halte ich nicht aus",3]]},
+    {q:"Wovor hast du in der Liebe am meisten Angst?",a:[["Vor wenig",0],["Vor Streit",1],["Verlassen zu werden",2],["Nicht genug zu sein",3]]},
+    {q:"Ganz ehrlich: lässt du dich überhaupt richtig lieben?",a:[["Ja",0],["Meistens",1],["Selten",2],["Nein, ich lasse es nicht zu",3]]}
+  ],
+  results:[
+    {max:11,title:"Du liebst mit offenen Händen",verdict:"Du kannst dich zeigen, vertrauen und Nähe zulassen, ohne dich darin zu verlieren. Das ist selten und wertvoll. Liebe ist für dich kein Kampf ums Überleben, sondern ein Ort, an dem du atmen kannst. Beschütze diese Fähigkeit — sie ist hart erarbeitet oder ein großes Geschenk.",support:""},
+    {max:22,title:"Vorsichtiges Herz",verdict:"Du willst Nähe, aber ein Teil von dir hält die Tür einen Spalt offen — für den Fall der Fälle. Das ist kein Fehler, sondern ein Schutz, den du irgendwann gebraucht hast. Die Frage ist nur: schützt er dich heute noch, oder hält er die Liebe draußen, die du eigentlich willst?",support:""},
+    {max:33,title:"Du liebst gegen die Angst",verdict:"In dir liegt eine tiefe Angst, nicht genug zu sein oder verlassen zu werden — und sie steuert mehr, als dir bewusst ist. Du klammerst oder stößt weg, du versteckst das Echte, du hältst es kaum aus, wenn dich jemand gut behandelt. Das kommt fast immer aus einer Zeit, in der Liebe an Bedingungen geknüpft war. Du bist nicht zu viel und nicht zu wenig.",support:"<b>Ein Gedanke:</b> Diese Muster sind erlernt — und alles Erlernte lässt sich verändern. Wenn dich das hier getroffen hat, kann ein Gespräch mit einem Therapeuten erstaunlich viel lösen."},
+    {max:45,title:"Liebe fühlt sich gefährlich an",verdict:"Für dich ist Nähe mit Angst verknüpft, nicht mit Geborgenheit. Du lässt dich nicht richtig lieben, weil dich ein Teil glaubt, du seist es nicht wert — oder weil Liebe dir früher wehgetan hat. Das ist einer der einsamsten Orte überhaupt, und du hast ihn dir nicht ausgesucht. Du verdienst Liebe, die bleibt. Auch wenn du es gerade nicht glaubst.",support:"<b>Du musst das nicht allein tragen.</b> Bindungsmuster aus der Kindheit lassen sich aufarbeiten. Eine Therapie ist kein Zeichen von Schwäche, sondern der mutigste Schritt, den man gehen kann. Bei akuter seelischer Not: Telefonseelsorge 0800 1110111, kostenlos & anonym."}
+  ]
+},
+{
+  id:"kindheit",
+  title:"Schwere Kindheit",
+  teaser:"Was die Zeit von damals heute noch in dir bewegt.",
+  accent:"#5b7a9d", soft:"rgba(91,122,157,.16)",
+  questions:[
+    {q:"Hast du dich als Kind sicher gefühlt zu Hause?",a:[["Ja, immer",0],["Meistens",1],["Selten",2],["Fast nie",3]]},
+    {q:"Konntest du als Kind über Gefühle sprechen?",a:[["Offen",0],["Ein bisschen",1],["Kaum",2],["Gefühle waren tabu",3]]},
+    {q:"Wurdest du getröstet, wenn du traurig warst?",a:[["Immer",0],["Meistens",1],["Selten",2],["Ich war damit allein",3]]},
+    {q:"Musstest du früh „erwachsen” sein?",a:[["Nein",0],["Ein wenig",1],["Ziemlich",2],["Ich hatte keine Wahl",3]]},
+    {q:"Wie wurde mit Wut oder Streit umgegangen?",a:[["Ruhig, klärend",0],["Mal lauter",1],["Oft bedrohlich",2],["Mit Angst und Eskalation",3]]},
+    {q:"Hattest du das Gefühl, gesehen zu werden, wie du bist?",a:[["Ja",0],["Manchmal",1],["Selten",2],["Nie wirklich",3]]},
+    {q:"Musstest du Erwartungen erfüllen, um Liebe zu bekommen?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Liebe war immer verdient",3]]},
+    {q:"Gab es jemanden, dem du vollständig vertrauen konntest?",a:[["Ja",0],["Eine Person",1],["Kaum jemand",2],["Niemanden",3]]},
+    {q:"Wie oft hast du dich als Kind allein gefühlt?",a:[["Selten",0],["Manchmal",1],["Oft",2],["Fast immer",3]]},
+    {q:"Wurden deine Grenzen respektiert?",a:[["Ja",0],["Meistens",1],["Selten",2],["Ich hatte keine",3]]},
+    {q:"Hast du gelernt, deine Bedürfnisse zu verstecken?",a:[["Nein",0],["Ein bisschen",1],["Ja",2],["Ich kenne sie bis heute kaum",3]]},
+    {q:"Wie denkst du heute an dein jüngeres Ich?",a:[["Mit Wärme",0],["Gemischt",1],["Mit Mitleid",2],["Ich vermeide es",3]]},
+    {q:"Trägst du eine Wachsamkeit in dir, die nie ganz abschaltet?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Ständig, seit immer",3]]},
+    {q:"Glaubst du, du warst als Kind ein Problem?",a:[["Nein",0],["Manchmal dachte ich das",1],["Oft",2],["Ich glaube es bis heute",3]]},
+    {q:"Wie viel von damals trägst du noch mit dir?",a:[["Kaum etwas",0],["Ein bisschen",1],["Einiges",2],["Es bestimmt mein Leben",3]]}
+  ],
+  results:[
+    {max:11,title:"Du hattest Boden unter den Füßen",verdict:"Deine Kindheit gab dir etwas Kostbares: das Grundgefühl, sicher und gewollt zu sein. Das heißt nicht, dass alles perfekt war — aber du hattest genug Halt, um dich zu entwickeln. Dieses Fundament trägt dich bis heute, oft ohne dass du es merkst.",support:""},
+    {max:22,title:"Ein paar offene Stellen",verdict:"Nicht alles war leicht. Es gab Momente, in denen du dich allein gefühlt hast oder dich anpassen musstest. Solche Stellen hinterlassen feine Spuren — vielleicht in der Art, wie du heute mit Nähe oder Konflikten umgehst. Nichts davon ist dramatisch, aber es lohnt sich, hinzuschauen.",support:""},
+    {max:33,title:"Du hast früh viel getragen",verdict:"Deine Antworten zeigen ein Kind, das oft allein war, sich Liebe verdienen musste oder schnell erwachsen werden sollte. Diese frühe Wachsamkeit, das Verstecken von Bedürfnissen — das war damals überlebenswichtig. Heute ist es oft eine Last. Was du in dir trägst, ist nicht deine Schuld, aber es darf deine Verantwortung werden, es abzulegen.",support:"<b>Ein Gedanke:</b> Was als Kind passiert ist, war nie deine Schuld. Die Spuren von früher lassen sich verstehen und heilen — oft mit therapeutischer Begleitung. Das jüngere Ich in dir hätte das verdient."},
+    {max:45,title:"Das Kind in dir braucht Schutz",verdict:"Was du beschreibst, klingt nach einer Kindheit, in der Sicherheit, Trost und bedingungslose Liebe gefehlt haben. Dass du bis heute glaubst, ein Problem gewesen zu sein, bricht das Herz — denn kein Kind ist ein Problem. Du hast als Kind getragen, was kein Kind tragen sollte. Dass du heute hier bist und hinsiehst, ist schon ein Akt von Mut.",support:"<b>Bitte sei sanft mit dir.</b> Frühe Wunden lassen sich heilen, aber selten allein. Ein traumasensibler Therapeut kann dir helfen, das jüngere Ich endlich zu schützen. Bei akuter seelischer Not: Telefonseelsorge 0800 1110111 — kostenlos, anonym, immer erreichbar."}
+  ]
+},
+{
+  id:"einsamkeit",
+  title:"Einsamkeit",
+  teaser:"Wie allein du dich fühlst — auch unter Menschen.",
+  accent:"#7c6f9e", soft:"rgba(124,111,158,.16)",
+  questions:[
+    {q:"Wie oft fühlst du dich einsam?",a:[["Selten",0],["Ab und zu",1],["Oft",2],["Fast immer",3]]},
+    {q:"Hast du jemanden, den du nachts um 3 Uhr anrufen könntest?",a:[["Mehrere",0],["Eine Person",1],["Vielleicht eine",2],["Niemanden",3]]},
+    {q:"Fühlst du dich auch in Gesellschaft allein?",a:[["Nie",0],["Manchmal",1],["Oft",2],["Gerade dann am meisten",3]]},
+    {q:"Wie ehrlich kennen dich die Menschen um dich herum?",a:[["Richtig gut",0],["Ziemlich",1],["Nur die Oberfläche",2],["Niemand kennt das Echte",3]]},
+    {q:"Wann hast du dich zuletzt wirklich verstanden gefühlt?",a:[["Vor Kurzem",0],["Vor einer Weile",1],["Lange her",2],["Kann mich nicht erinnern",3]]},
+    {q:"Wie reagierst du, wenn dich jemand fragt, wie's dir geht?",a:[["Ehrlich",0],["Meistens „gut”",1],["Immer „gut”",2],["Ich winke ab",3]]},
+    {q:"Ziehst du dich zurück, wenn es dir schlecht geht?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Immer — ich verschwinde",3]]},
+    {q:"Hast du das Gefühl, irgendwo dazuzugehören?",a:[["Ja",0],["Meistens",1],["Selten",2],["Nirgendwo",3]]},
+    {q:"Wie oft meldet sich jemand einfach so bei dir?",a:[["Oft",0],["Manchmal",1],["Selten",2],["Ich melde mich immer zuerst",3]]},
+    {q:"Glaubst du, du würdest jemandem fehlen?",a:[["Ja, vielen",0],["Ein paar Menschen",1],["Vielleicht einer",2],["Eher nicht",3]]},
+    {q:"Wie fühlt sich ein freier Abend allein an?",a:[["Entspannend",0],["Okay",1],["Etwas leer",2],["Unerträglich",3]]},
+    {q:"Tust du so, als ginge es dir besser, als es geht?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Ständig",3]]},
+    {q:"Hast du Angst, anderen zur Last zu fallen?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Deshalb sage ich nichts",3]]},
+    {q:"Wie verbunden fühlst du dich mit deinem Leben?",a:[["Sehr",0],["Ziemlich",1],["Wenig",2],["Gar nicht",3]]},
+    {q:"Ehrlich: wann hast du das letzte Mal gesagt, dass du dich einsam fühlst?",a:[["Kürzlich",0],["Vor Längerem",1],["Sehr lange her",2],["Noch nie",3]]}
+  ],
+  results:[
+    {max:11,title:"Du bist verbunden",verdict:"Du hast Menschen, bei denen du echt sein kannst, und ein Gefühl von Zugehörigkeit. Alleinsein ist für dich nicht dasselbe wie Einsamkeit — du kannst beides. Das ist ein stiller Reichtum, der leicht übersehen wird. Pflege die Verbindungen, die dich tragen.",support:""},
+    {max:22,title:"Mehr allein als du zugibst",verdict:"Nach außen wirkt vieles in Ordnung, aber es gibt Abende, an denen die Leere durchkommt. Du funktionierst, aber fühlst dich nicht immer wirklich gesehen. Das ist eine leise Einsamkeit, die viele kennen und kaum jemand ausspricht. Vielleicht wäre der nächste Schritt, einem Menschen etwas Echtes zu zeigen.",support:""},
+    {max:33,title:"Du trägst es allein",verdict:"Du hast gelernt, „mir geht's gut” zu sagen, während innen etwas anderes los ist. Du ziehst dich zurück, meldest dich zuerst oder gar nicht, und hast Angst, jemandem zur Last zu fallen. Diese Einsamkeit ist nicht, weil mit dir etwas nicht stimmt — sondern weil du dich seit Langem versteckst. Menschen können dich nur erreichen, wenn du dich zeigst.",support:"<b>Ein kleiner Schritt:</b> Sag einem Menschen diese Woche einen echten Satz darüber, wie es dir wirklich geht. Es fühlt sich riskant an — und ändert oft mehr als alles andere."},
+    {max:45,title:"Tiefe Einsamkeit",verdict:"Was du beschreibst, ist eine Einsamkeit, die weh tut — niemanden für 3 Uhr nachts, das Gefühl, nirgends dazuzugehören, der Glaube, niemandem zu fehlen. Bitte hör mir hier kurz zu: Dieser Glaube lügt. Einsamkeit verzerrt, wie wir uns selbst sehen, und macht uns kleiner, als wir sind. Du bist nicht unsichtbar, auch wenn es sich so anfühlt.",support:"<b>Du musst da nicht allein durch.</b> Wenn die Einsamkeit schwer wird, ist die Telefonseelsorge rund um die Uhr für dich da: 0800 1110111 — kostenlos und anonym. Mit jemandem zu reden ist keine Last. Es ist genau das, wofür Menschen da sind."}
+  ]
+}
+];
+
+/* ============================================================
+   LOGIK
+   ============================================================ */
+let current=null, qIndex=0, score=0;
+
+function setAccent(accent,soft){
+  document.documentElement.style.setProperty('--accent',accent);
+  document.documentElement.style.setProperty('--accent-soft',soft);
+}
+
+function buildHome(){
+  const c=document.getElementById('cards');
+  c.innerHTML='';
+  QUIZZES.forEach((quiz,i)=>{
+    const div=document.createElement('div');
+    div.className='card';
+    div.onclick=()=>startQuiz(i);
+    div.innerHTML=`
+      <div class="bar" style="background:${quiz.accent}"></div>
+      <div class="num">0${i+1}</div>
+      <h2>${quiz.title}</h2>
+      <p>${quiz.teaser}</p>
+      <div class="arrow">→</div>`;
+    c.appendChild(div);
+  });
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('home').style.display='none';
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('home').style.display='block';
+  setAccent('#d4a04c','rgba(212,160,76,.14)');
+  window.scrollTo(0,0);
+}
+
+function startQuiz(i){
+  current=QUIZZES[i];
+  qIndex=0;score=0;
+  setAccent(current.accent,current.soft);
+  show('quiz');
+  renderQ();
+}
+
+function renderQ(){
+  const q=current.questions[qIndex];
+  document.getElementById('count').textContent=`Frage ${qIndex+1} / ${current.questions.length}`;
+  document.getElementById('bar').style.width=`${(qIndex/current.questions.length)*100}%`;
+  const title=document.getElementById('qtitle');
+  title.textContent=q.q;title.classList.remove('q-anim');void title.offsetWidth;title.classList.add('q-anim');
+  const opts=document.getElementById('opts');
+  opts.innerHTML='';
+  q.a.forEach((ans,idx)=>{
+    const b=document.createElement('button');
+    b.className='opt q-anim';
+    b.style.animationDelay=`${0.06*idx+0.05}s`;
+    b.textContent=ans[0];
+    b.onclick=()=>pick(b,ans[1]);
+    opts.appendChild(b);
+  });
+}
+
+function pick(btn,points){
+  btn.classList.add('pick');
+  score+=points;
+  setTimeout(()=>{
+    qIndex++;
+    if(qIndex<current.questions.length){renderQ();}
+    else{showResult();}
+  },230);
+}
+
+function showResult(){
+  document.getElementById('bar').style.width='100%';
+  const max=current.questions.length*3;
+  const pct=Math.round((score/max)*100);
+  const res=current.results.find(r=>score<=r.max)||current.results[current.results.length-1];
+
+  document.getElementById('rTopic').textContent=current.title+' · Dein Ergebnis';
+  document.getElementById('rTitle').textContent=res.title;
+  document.getElementById('rVerdict').textContent=res.verdict;
+  const sup=document.getElementById('rSupport');
+  if(res.support){sup.style.display='block';sup.innerHTML=res.support;}
+  else{sup.style.display='none';}
+
+  show('resultScreen');
+  // animate ring + number
+  const ring=document.getElementById('ring');
+  const circ=2*Math.PI*66;
+  ring.style.strokeDasharray=circ;
+  ring.style.strokeDashoffset=circ;
+  setTimeout(()=>{ring.style.strokeDashoffset=circ-(circ*pct/100);},80);
+  let n=0;const valEl=document.getElementById('rVal');
+  const step=Math.max(1,Math.round(pct/40));
+  const iv=setInterval(()=>{n+=step;if(n>=pct){n=pct;clearInterval(iv);}valEl.textContent=n+'%';},22);
+}
+
+function restart(){startQuiz(QUIZZES.indexOf(current));}
+
+function shareResult(){
+  const res=current.results.find(r=>score<=r.max)||current.results[current.results.length-1];
+  const text=`Mein Ergebnis beim "${current.title}"-Test: ${res.title}. Mach den Test selbst:`;
+  if(navigator.share){
+    navigator.share({title:'Echt jetzt?',text:text,url:location.href}).catch(()=>{});
+  }else{
+    navigator.clipboard.writeText(text+' '+location.href).then(()=>{
+      alert('Ergebnis kopiert — füg es in deine Bio oder Story ein.');
+    }).catch(()=>{alert(text);});
+  }
+}
+
+buildHome();
+</script>
+</body>
+</html>
