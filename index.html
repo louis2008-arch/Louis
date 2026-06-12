@@ -2,429 +2,1152 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Echt jetzt? — Tests, die treffen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heimathelfer GbR Flöß &amp; Denejko – Entrümpelungen, Umzüge, Gartenarbeit &amp; Winterdienst</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0c0a0d;
-  --ink:#f4efe9;
-  --muted:#9a9298;
-  --line:rgba(244,239,233,.12);
-  --accent:#d4a04c;
-  --accent-soft:rgba(212,160,76,.14);
-  --card:rgba(255,255,255,.035);
+:root {
+  --green:      #2d5227;
+  --green-dark: #1e3b1a;
+  --green-mid:  #3a6b33;
+  --green-light:#4e8c45;
+  --cream:      #f7f5f0;
+  --white:      #ffffff;
+  --black:      #0d0d0d;
+  --gray:       #6b6b6b;
+  --border:     #e2ddd8;
+  --shadow:     0 2px 20px rgba(0,0,0,.08);
+  --tr:         all .22s ease;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Manrope',sans-serif;
-  overflow-x:hidden;
-  position:relative;
-  transition:background .8s ease;
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;color:var(--black);background:var(--cream);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--green);color:rgba(255,255,255,.9);text-align:center;font-size:13px;padding:7px 16px;letter-spacing:.02em}
+
+/* ── HEADER ── */
+header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:900;box-shadow:0 1px 10px rgba(0,0,0,.06)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+.logo-text{display:flex;flex-direction:column;line-height:1.25}
+.logo-name{font-size:14px;font-weight:700;color:var(--green)}
+.logo-sub{font-size:11px;color:var(--gray)}
+
+/* Desktop nav */
+nav.desktop{display:flex;align-items:center;gap:2px;flex:1}
+.nav-item{position:relative}
+.nav-link{display:flex;align-items:center;gap:4px;padding:8px 11px;font-size:13.5px;font-weight:500;color:var(--black);border-radius:5px;transition:var(--tr);white-space:nowrap;cursor:pointer}
+.nav-link:hover,.nav-link.active{background:var(--cream);color:var(--green)}
+.nav-arr{font-size:9px;transition:transform .2s}
+.nav-item:hover .nav-arr{transform:rotate(180deg)}
+
+/* Dropdown */
+.dropdown{position:absolute;top:calc(100% + 6px);left:0;background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.12);min-width:230px;padding:6px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .18s ease;z-index:200}
+.nav-item:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dd-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:7px;font-size:13.5px;transition:var(--tr);cursor:pointer}
+.dd-item:hover{background:var(--cream);color:var(--green)}
+.dd-ic{font-size:17px;width:22px;text-align:center}
+
+/* Nav icons */
+.nav-icons{display:flex;align-items:center;gap:3px}
+.ni{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:var(--tr);font-size:15px;cursor:pointer;color:var(--black)}
+.ni:hover{background:var(--cream)}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--black);border-radius:2px;transition:var(--tr)}
+
+/* Mobile nav */
+.mobile-nav{display:none;position:fixed;inset:0;background:var(--white);z-index:990;flex-direction:column;padding:0 0 32px;overflow-y:auto}
+.mobile-nav.open{display:flex}
+.mobile-nav-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.mob-close{width:38px;height:38px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.mob-item{padding:15px 20px;border-bottom:1px solid var(--border);font-size:16px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.mob-sub{display:none;background:var(--cream)}
+.mob-sub.open{display:block}
+.mob-sub-item{padding:12px 20px 12px 36px;border-bottom:1px solid var(--border);font-size:14.5px;color:var(--gray);cursor:pointer}
+.mob-sub-item:last-child{border-bottom:none}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block;animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:6px;font-size:14.5px;font-weight:600;transition:var(--tr);cursor:pointer;border:2px solid transparent;font-family:inherit}
+.btn-white{background:var(--white);color:var(--green-dark)}
+.btn-white:hover{background:var(--cream);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.btn-green{background:var(--green);color:var(--white);border-color:var(--green)}
+.btn-green:hover{background:var(--green-mid);transform:translateY(-1px);box-shadow:0 6px 20px rgba(45,82,39,.4)}
+.btn-dark{background:var(--black);color:var(--white)}
+.btn-dark:hover{background:#2a2a2a;transform:translateY(-1px)}
+.btn-outline-w{background:transparent;border-color:rgba(255,255,255,.5);color:var(--white)}
+.btn-outline-w:hover{border-color:var(--white);background:rgba(255,255,255,.1)}
+
+/* ── HERO ── */
+.hero{
+  background:var(--green-dark);
+  background-image:radial-gradient(ellipse at 15% 60%,rgba(58,107,51,.5) 0%,transparent 55%),
+                   radial-gradient(ellipse at 85% 15%,rgba(30,59,26,.7) 0%,transparent 55%);
+  color:var(--white);padding:96px 0 112px;position:relative;overflow:hidden
 }
-/* grain overlay */
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")
 }
-/* ambient glow */
-.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.4;z-index:0;transition:background .8s ease;pointer-events:none}
-.glow.a{width:340px;height:340px;top:-120px;right:-100px;background:var(--accent-soft)}
-.glow.b{width:300px;height:300px;bottom:-120px;left:-110px;background:var(--accent-soft)}
+.hero-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:100px;font-size:12.5px;font-weight:500;letter-spacing:.03em;margin-bottom:26px}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;line-height:1.04;letter-spacing:-.025em;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:#8fca87}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.72);max-width:480px;line-height:1.65;margin-bottom:38px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{position:relative;z-index:1;flex-shrink:0}
+.hero-stats{display:flex;flex-direction:column;gap:12px}
+.stat-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:18px 22px;min-width:160px}
+.stat-num{font-size:28px;font-weight:800;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12.5px;color:rgba(255,255,255,.65)}
 
-.wrap{position:relative;z-index:2;max-width:620px;margin:0 auto;padding:0 22px;min-height:100vh;display:flex;flex-direction:column}
+/* ── SECTION COMMON ── */
+.section-header{text-align:center;margin-bottom:52px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:14px}
+.section-sub{font-size:16px;color:var(--gray);max-width:520px;margin:0 auto}
 
-/* ---------- HOME ---------- */
-.home{padding-top:64px;padding-bottom:48px;animation:rise .7s ease both}
-.kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:18px}
-.home h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(40px,12vw,68px);line-height:.96;letter-spacing:-.02em;margin-bottom:18px}
-.home h1 em{font-style:italic;color:var(--accent);transition:color .8s ease}
-.home .lede{color:var(--muted);font-size:16px;line-height:1.55;max-width:420px;margin-bottom:42px}
-.cards{display:flex;flex-direction:column;gap:14px}
-.card{
-  position:relative;border:1px solid var(--line);border-radius:18px;padding:22px 22px;
-  background:var(--card);cursor:pointer;overflow:hidden;
-  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+/* ── REVIEWS ── */
+.reviews-section{background:var(--white);padding:80px 0}
+.rating-badge{display:inline-flex;align-items:center;gap:16px;background:var(--green);color:var(--white);padding:14px 24px;border-radius:60px;margin-bottom:44px}
+.rating-score{font-size:26px;font-weight:800;line-height:1}
+.rating-stars{font-size:16px;letter-spacing:2px}
+.rating-info{font-size:12.5px;opacity:.8;line-height:1.35}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
+.review-card{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:20px;transition:var(--tr)}
+.review-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.review-avatar{width:38px;height:38px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--white);flex-shrink:0}
+.review-meta{flex:1;min-width:0}
+.review-name{font-size:13.5px;font-weight:600}
+.review-date{font-size:11.5px;color:var(--gray)}
+.review-stars{font-size:12px;letter-spacing:1px;color:#f4a820;margin-bottom:8px}
+.review-text{font-size:13.5px;color:#555;line-height:1.55}
+
+/* ── SERVICES OVERVIEW ── */
+.services-section{padding:80px 0;background:var(--cream)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+.svc-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:var(--tr);cursor:pointer}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,0,0,.1);border-color:var(--green)}
+.svc-card-img{height:170px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.svc-card-img svg{width:64px;height:64px;fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.4;position:relative;z-index:1}
+.svc-card-body{padding:22px}
+.svc-card-title{font-size:17px;font-weight:700;margin-bottom:9px}
+.svc-card-text{font-size:13.5px;color:var(--gray);line-height:1.6;margin-bottom:18px}
+.svc-card-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--green)}
+.svc-card-link .arrow{transition:transform .2s}
+.svc-card:hover .svc-card-link .arrow{transform:translateX(4px)}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--green-dark);color:var(--white);padding:56px 0}
+.page-hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.page-hero p{font-size:15.5px;opacity:.72}
+
+/* ── LEISTUNGEN PAGE ── */
+.svc-row{padding:72px 0;border-bottom:1px solid var(--border)}
+.svc-row:last-child{border-bottom:none}
+.svc-row-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.svc-row-inner.rev{direction:rtl}
+.svc-row-inner.rev>*{direction:ltr}
+.svc-row-img{border-radius:16px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.svc-row-img svg{width:72px;height:72px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.3}
+.svc-content .eyebrow{margin-bottom:10px}
+.svc-content h2{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px;line-height:1.1}
+.svc-content p{font-size:14.5px;color:var(--gray);line-height:1.72;margin-bottom:14px}
+.check-list{display:flex;flex-direction:column;gap:0;margin-bottom:26px}
+.check-list li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:14.5px;color:var(--gray);border-bottom:1px solid var(--border)}
+.check-list li:last-child{border-bottom:none}
+.check-list li::before{content:'';width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:1px;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* ── SERVICE DETAIL ── */
+.detail-hero{background:var(--green-dark);color:var(--white);padding:76px 0;position:relative;overflow:hidden}
+.detail-hero::after{content:'';position:absolute;right:-80px;top:-80px;width:400px;height:400px;background:var(--green-mid);opacity:.12;border-radius:50%;pointer-events:none}
+.detail-hero-inner{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;z-index:1}
+.detail-hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.detail-hero .lead{font-size:16px;opacity:.78;max-width:560px;line-height:1.65;margin-bottom:28px}
+.hero-icon-box{width:148px;height:148px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-icon-box svg{width:68px;height:68px;stroke:rgba(255,255,255,.8);fill:none;stroke-width:1.3}
+
+.detail-body{padding:72px 0}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.detail-block h2{font-size:22px;font-weight:700;margin-bottom:14px}
+.detail-block p{font-size:15px;color:var(--gray);line-height:1.72;margin-bottom:14px}
+.feat-list{display:flex;flex-direction:column;gap:10px}
+.feat-list li{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5}
+.feat-list li .ck{width:22px;height:22px;border-radius:50%;flex-shrink:0;margin-top:1px;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* ── CTA BANNER ── */
+.cta-band{background:var(--green);color:var(--white);padding:64px 0;text-align:center}
+.cta-band h2{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.cta-band p{font-size:16px;opacity:.82;max-width:460px;margin:0 auto 30px;line-height:1.6}
+
+/* ── ÜBER UNS ── */
+.page-section{padding:72px 0}
+.ueber-wrap{max-width:720px;margin:0 auto}
+.ueber-wrap h2{font-size:22px;font-weight:700;margin-bottom:14px;margin-top:40px}
+.ueber-wrap h2:first-child{margin-top:0}
+.ueber-wrap p{font-size:15.5px;color:var(--gray);line-height:1.72;margin-bottom:14px}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+.val-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 18px;text-align:center}
+.val-ic{font-size:30px;margin-bottom:10px}
+.val-title{font-size:14.5px;font-weight:700;margin-bottom:7px}
+.val-text{font-size:13px;color:var(--gray);line-height:1.5}
+
+/* ── IMPRESSUM ── */
+.impr-wrap{max-width:640px;margin:0 auto}
+.impr-wrap h2{font-size:19px;font-weight:700;margin-bottom:12px;margin-top:40px}
+.impr-wrap h2:first-child{margin-top:0}
+.impr-wrap p{font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:10px}
+
+/* ── FOOTER ── */
+footer{background:var(--green-dark);color:rgba(255,255,255,.8);padding:64px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.ft-logo-name{color:var(--white);font-size:16px;font-weight:700}
+.ft-logo-sub{color:rgba(255,255,255,.45);font-size:11px}
+.ft-p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65;margin-top:16px;max-width:280px}
+.ft-heading{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
+.ft-links{display:flex;flex-direction:column;gap:10px}
+.ft-links li span{font-size:14px;color:rgba(255,255,255,.65);cursor:pointer;transition:color .2s}
+.ft-links li span:hover{color:var(--white)}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ft-bottom p{font-size:12.5px;color:rgba(255,255,255,.38)}
+
+/* ── CONTACT BLOCK ── */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:40px}
+.contact-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 20px;text-align:center}
+.contact-card .ic{font-size:28px;margin-bottom:10px}
+.contact-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.contact-card p{font-size:14px;color:var(--gray)}
+.contact-card a{color:var(--green);font-weight:600}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav.desktop{display:none}
+  .hamburger{display:flex}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .svc-row-inner,.detail-hero-inner,.detail-grid{grid-template-columns:1fr;gap:32px}
+  .svc-row-inner.rev{direction:ltr}
+  .hero-icon-box{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid>:first-child{grid-column:1/-1}
+  .values-grid{grid-template-columns:1fr 1fr}
 }
-.card:active{transform:scale(.985)}
-.card .num{font-family:'Fraunces',serif;font-style:italic;font-size:13px;color:var(--muted)}
-.card h2{font-family:'Fraunces',serif;font-weight:600;font-size:25px;letter-spacing:-.01em;margin:6px 0 6px}
-.card p{color:var(--muted);font-size:13.5px;line-height:1.45}
-.card .bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px}
-.card .arrow{position:absolute;right:20px;top:24px;font-size:20px;color:var(--muted);transition:transform .25s ease,color .25s ease}
-.card:active .arrow{transform:translateX(4px)}
-
-.foot{margin-top:40px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:22px}
-
-/* ---------- QUIZ ---------- */
-.screen{display:none;flex:1;flex-direction:column;padding-top:26px;padding-bottom:40px}
-.screen.active{display:flex;animation:rise .5s ease both}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
-.back{background:none;border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;transition:border-color .2s}
-.back:active{border-color:var(--accent)}
-.count{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.progress{height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-bottom:40px}
-.progress span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .4s cubic-bezier(.22,1,.36,1)}
-
-.qtitle{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,7vw,36px);line-height:1.14;letter-spacing:-.015em;margin-bottom:34px;min-height:120px;display:flex;align-items:flex-end}
-.opts{display:flex;flex-direction:column;gap:12px}
-.opt{
-  text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:15px;padding:18px 20px;font-size:15.5px;font-weight:500;line-height:1.35;
-  cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease;
-  font-family:'Manrope',sans-serif;
+@media(max-width:580px){
+  .hero{padding:60px 0 72px}
+  .reviews-section,.services-section,.page-section,.detail-body{padding:56px 0}
+  .svc-row{padding:56px 0}
+  .reviews-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+  .detail-hero{padding:52px 0}
 }
-.opt:active{transform:scale(.98)}
-.opt.pick{border-color:var(--accent);background:var(--accent-soft)}
-
-/* ---------- RESULT ---------- */
-.result{padding-top:50px;text-align:center}
-.result .rk{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:22px}
-.scorering{width:150px;height:150px;margin:0 auto 28px;position:relative}
-.scorering svg{transform:rotate(-90deg)}
-.scorering .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:42px}
-.result h2{font-family:'Fraunces',serif;font-weight:600;font-style:italic;font-size:clamp(30px,9vw,46px);line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
-.result .verdict{color:var(--ink);opacity:.92;font-size:16.5px;line-height:1.6;text-align:left;border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin-bottom:24px}
-.result .support{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.55;color:var(--ink);text-align:left;margin-bottom:30px}
-.result .support b{color:var(--accent)}
-.actions{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.btn{border:none;border-radius:14px;padding:17px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;transition:transform .18s ease,opacity .2s}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--accent);color:#161015}
-.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
-
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.q-anim{animation:rise .4s ease both}
 </style>
 </head>
 <body>
-<div class="glow a"></div>
-<div class="glow b"></div>
-<div class="wrap">
 
-  <!-- HOME -->
-  <section class="home" id="home">
-    <div class="kicker">Selbsttest · keine Likes, nur Wahrheit</div>
-    <h1>Wie ehrlich<br>bist du zu <em>dir</em>?</h1>
-    <p class="lede">Fünf Tests, die nicht nett tun. Beantworte sie allein, ohne dich zu beobachten. Niemand sieht dein Ergebnis außer dir.</p>
-    <div class="cards" id="cards"></div>
-    <div class="foot">
-      Diese Tests sind keine Diagnose und ersetzen keine professionelle Hilfe.<br>
-      Sie sind ein Anstoß zum Nachdenken — mehr nicht, aber auch nicht weniger.
-    </div>
-  </section>
+<!-- TOPBAR -->
+<div class="topbar">Heimathelfer GbR Flöß &amp; Denejko – Ihr Partner für Entrümpelungen, Umzüge, Gartenarbeit &amp; Winterdienst</div>
 
-  <!-- QUIZ -->
-  <section class="screen" id="quiz">
-    <div class="topbar">
-      <button class="back" onclick="goHome()">←</button>
-      <div class="count" id="count">Frage 1 / 15</div>
-    </div>
-    <div class="progress"><span id="bar"></span></div>
-    <div class="qtitle" id="qtitle"></div>
-    <div class="opts" id="opts"></div>
-  </section>
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-inner">
 
-  <!-- RESULT -->
-  <section class="screen" id="resultScreen">
-    <div class="result">
-      <div class="rk" id="rTopic">Ergebnis</div>
-      <div class="scorering">
-        <svg width="150" height="150">
-          <circle cx="75" cy="75" r="66" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"></circle>
-          <circle id="ring" cx="75" cy="75" r="66" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="414" stroke-dashoffset="414" style="transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)"></circle>
+      <!-- Logo -->
+      <div class="logo" onclick="show('home')">
+        <svg class="logo-icon" width="52" height="44" viewBox="0 0 52 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- House -->
+          <path d="M26 3L4 20h4v18h36V20h4L26 3z" fill="#2d5227"/>
+          <path d="M18 38V26h8v12" fill="#fff" fill-opacity=".25"/>
+          <rect x="18" y="26" width="8" height="12" rx="1" fill="#a8c89e"/>
+          <rect x="30" y="23" width="7" height="7" rx="1" fill="#a8c89e"/>
+          <!-- Truck -->
+          <rect x="6" y="30" width="14" height="8" rx="1.5" fill="#f0c080"/>
+          <rect x="14" y="28" width="6" height="10" rx="1" fill="#f0c080"/>
+          <circle cx="9" cy="39" r="2.5" fill="#2d5227"/>
+          <circle cx="17" cy="39" r="2.5" fill="#2d5227"/>
+          <rect x="15" y="30" width="5" height="4" rx=".5" fill="#b8e0f7" fill-opacity=".9"/>
         </svg>
-        <div class="val" id="rVal">0%</div>
+        <div class="logo-text">
+          <span class="logo-name">Heimathelfer GbR</span>
+          <span class="logo-sub">Flöß &amp; Denejko</span>
+        </div>
       </div>
-      <h2 id="rTitle"></h2>
-      <div class="verdict" id="rVerdict"></div>
-      <div class="support" id="rSupport"></div>
-      <div class="actions">
-        <button class="btn primary" onclick="shareResult()">Ergebnis teilen</button>
-        <button class="btn ghost" onclick="restart()">Nochmal</button>
-        <button class="btn ghost" onclick="goHome()">Anderer Test</button>
+
+      <!-- Desktop navigation -->
+      <nav class="desktop">
+        <div class="nav-item">
+          <div class="nav-link" onclick="show('home')">Startseite</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-link" onclick="show('leistungen')">Leistungen <span class="nav-arr">▾</span></div>
+          <div class="dropdown">
+            <div class="dd-item" onclick="show('umzug')"><span class="dd-ic">🚚</span>Umzug &amp; Transport</div>
+            <div class="dd-item" onclick="show('entruempelung')"><span class="dd-ic">🏚</span>Entrümpelung &amp; Haushaltsauflösung</div>
+            <div class="dd-item" onclick="show('gartenarbeit')"><span class="dd-ic">🌿</span>Gartenarbeit</div>
+            <div class="dd-item" onclick="show('winterdienst')"><span class="dd-ic">❄️</span>Winterdienst</div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-link" onclick="show('ueber-uns')">Über uns</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-link" onclick="show('impressum')">Impressum</div>
+        </div>
+      </nav>
+
+      <!-- Icons + hamburger -->
+      <div style="display:flex;align-items:center;gap:4px">
+        <div class="nav-icons">
+          <div class="ni" title="Suche">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><line x1="11" y1="11" x2="15" y2="15"/></svg>
+          </div>
+          <div class="ni" title="Einloggen">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="ni" title="Warenkorb">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="23" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+        </div>
+        <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-header">
+    <div class="logo">
+      <svg width="40" height="34" viewBox="0 0 52 44" fill="none"><path d="M26 3L4 20h4v18h36V20h4L26 3z" fill="#2d5227"/><rect x="18" y="26" width="8" height="12" rx="1" fill="#a8c89e"/><rect x="30" y="23" width="7" height="7" rx="1" fill="#a8c89e"/><rect x="6" y="30" width="14" height="8" rx="1.5" fill="#f0c080"/><rect x="14" y="28" width="6" height="10" rx="1" fill="#f0c080"/><circle cx="9" cy="39" r="2.5" fill="#2d5227"/><circle cx="17" cy="39" r="2.5" fill="#2d5227"/></svg>
+      <div class="logo-text"><span class="logo-name">Heimathelfer GbR</span><span class="logo-sub">Flöß &amp; Denejko</span></div>
+    </div>
+    <div class="mob-close" onclick="toggleMobile()">✕</div>
+  </div>
+  <div class="mob-item" onclick="mobNav('home')">Startseite</div>
+  <div class="mob-item" onclick="toggleSubMenu(this)">Leistungen <span>▾</span>
+    <div class="mob-sub">
+      <div class="mob-sub-item" onclick="mobNav('umzug')">🚚 Umzug &amp; Transport</div>
+      <div class="mob-sub-item" onclick="mobNav('entruempelung')">🏚 Entrümpelung &amp; Haushaltsauflösung</div>
+      <div class="mob-sub-item" onclick="mobNav('gartenarbeit')">🌿 Gartenarbeit</div>
+      <div class="mob-sub-item" onclick="mobNav('winterdienst')">❄️ Winterdienst</div>
+    </div>
+  </div>
+  <div class="mob-item" onclick="mobNav('ueber-uns')">Über uns</div>
+  <div class="mob-item" onclick="mobNav('impressum')">Impressum</div>
+</div>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div class="page active" id="home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Ihr regionaler Helfer
+          </div>
+          <h1>Umzug. Entrümpelung.<br><em>Gartenarbeit.</em> Und vieles mehr.</h1>
+          <p class="hero-sub">Zuverlässig, fair und unkompliziert – wir kümmern uns um die schwere Arbeit, damit Sie es nicht müssen.</p>
+          <div class="hero-actions">
+            <button class="btn btn-white" onclick="openContact()">Jetzt Angebot einholen</button>
+            <button class="btn btn-outline-w" onclick="show('leistungen')">Alle Leistungen</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num">5,0 ★</div>
+              <div class="stat-label">Google Bewertung</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">12+</div>
+              <div class="stat-label">Zufriedene Kunden</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">4</div>
+              <div class="stat-label">Leistungsbereiche</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Reviews -->
+  <section class="reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Kundenstimmen</div>
+        <h2 class="section-title">Was unsere Kunden sagen</h2>
+        <p class="section-sub">Echte Bewertungen von echten Menschen – ungefiltert und direkt von Google.</p>
+      </div>
+      <div style="text-align:center">
+        <div class="rating-badge" style="display:inline-flex">
+          <div>
+            <div class="rating-score">5,0</div>
+            <div class="rating-stars">★★★★★</div>
+          </div>
+          <div class="rating-info">
+            <div style="font-weight:700;font-size:14px">Heimathelfer GbR</div>
+            <div>12 Bewertungen auf Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">P</div>
+            <div class="review-meta">
+              <div class="review-name">Pia Maas</div>
+              <div class="review-date">Feb 2026</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Die Jungs sind klasse!!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">L</div>
+            <div class="review-meta">
+              <div class="review-name">Lina Senfle</div>
+              <div class="review-date">Feb 2026</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Absolut empfehlenswert! 😊</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">V</div>
+            <div class="review-meta">
+              <div class="review-name">Vivien Probst</div>
+              <div class="review-date">Feb 2026</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Wir haben einen Umzugsservice in Anspruch genommen. Es hat alles super geklappt, alle Möbel sind unbeschädigt angekommen. Sehr zu empfehlen!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">N</div>
+            <div class="review-meta">
+              <div class="review-name">Noah Buck</div>
+              <div class="review-date">Feb 2026</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Absolut empfehlenswertes Umzugsunternehmen. Der gesamte Umzug lief deutlich entspannter ab, als ich es erwartet hatte. Sehr professionell und freundlich.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">G</div>
+            <div class="review-meta">
+              <div class="review-name">Gloria Schu</div>
+              <div class="review-date">Feb 2026</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Sehr zuverlässige und fleißige Jungs, die gerne mit anpacken. Alles verlief reibungslos, ohne Stress und in kürzester Zeit. Sehr zu empfehlen!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar" style="font-size:11px">C.S.</div>
+            <div class="review-meta">
+              <div class="review-name">C. S.</div>
+              <div class="review-date">Feb 2026</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Die Heimathelfer haben uns erfolgreich und professionell geholfen, unser Klavier für einen Umzug zu transportieren. Sehr empfehlenswert!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">A</div>
+            <div class="review-meta">
+              <div class="review-name">Andreas Graeber</div>
+              <div class="review-date">Jan 2026</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Wir hatten durch die Heimathelfer einen Klaviertransport bei 8 Grad Minus. Herr Flöß und sein Team haben das perfekt erledigt. Jederzeit wieder!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">M</div>
+            <div class="review-meta">
+              <div class="review-name">Michael Griesinger</div>
+              <div class="review-date">Dez 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Sehr positiv überrascht. Super Jungs, denen man bedenkenlos sein Mobiliar anvertrauen kann. Der Preis-Leistungs-Verhältnis stimmt absolut.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">J</div>
+            <div class="review-meta">
+              <div class="review-name">Julian Ludi</div>
+              <div class="review-date">Nov 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Hecke war nach kurzer Zeit geschnitten. Klasse Arbeit!! Beim nächsten Mal wieder!!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">Z</div>
+            <div class="review-meta">
+              <div class="review-name">Zeymen</div>
+              <div class="review-date">Nov 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Verdammt gute Arbeit! Unkompliziert &amp; schnelle Zusammenarbeit 👍 kann man nur weiterempfehlen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview on Home -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Unsere Leistungen</div>
+        <h2 class="section-title">Was wir für Sie tun</h2>
+        <p class="section-sub">Von der Entrümpelung bis zum Winterdienst – wir sind Ihr verlässlicher Partner für alle anfallenden Arbeiten.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card" onclick="show('umzug')">
+          <div class="svc-card-img" style="background:linear-gradient(135deg,#1e3b1a,#2d5227)">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Umzug &amp; Transport</div>
+            <p class="svc-card-text">Ein Umzug soll stressfrei ablaufen – wir kümmern uns darum. Vom Sofa bis zum Klavier transportieren wir zuverlässig und sicher.</p>
+            <span class="svc-card-link">Mehr erfahren <span class="arrow">→</span></span>
+          </div>
+        </div>
+        <div class="svc-card" onclick="show('entruempelung')">
+          <div class="svc-card-img" style="background:linear-gradient(135deg,#2d3a1a,#4a5a27)">
+            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Entrümpelung &amp; Haushaltsauflösung</div>
+            <p class="svc-card-text">Ob Keller, Dachboden oder komplettes Haus – wir schaffen Platz und hinterlassen die Räume besenrein.</p>
+            <span class="svc-card-link">Mehr erfahren <span class="arrow">→</span></span>
+          </div>
+        </div>
+        <div class="svc-card" onclick="show('gartenarbeit')">
+          <div class="svc-card-img" style="background:linear-gradient(135deg,#1a3a2a,#27573a)">
+            <svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 12 7 9 5 5c5 0 7 7 7 7z"/><path d="M12 12C12 12 17 9 19 5c-5 0-7 7-7 7z"/><path d="M5 22h14"/></svg>
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Gartenarbeit</div>
+            <p class="svc-card-text">Von Rasenmähen über Heckenschnitt bis zum Entfernen von Büschen und kleinen Bäumen – schnell, zuverlässig und sauber.</p>
+            <span class="svc-card-link">Mehr erfahren <span class="arrow">→</span></span>
+          </div>
+        </div>
+        <div class="svc-card" onclick="show('winterdienst')">
+          <div class="svc-card-img" style="background:linear-gradient(135deg,#1a2a3a,#274557)">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="5.64" y1="5.64" x2="18.36" y2="18.36"/><line x1="18.36" y1="5.64" x2="5.64" y2="18.36"/></svg>
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Winterdienst</div>
+            <p class="svc-card-text">Schneeräumung und Streuung für sichere Wege – zuverlässig und pünktlich, damit Sie sorgenfrei durch den Winter kommen.</p>
+            <span class="svc-card-link">Mehr erfahren <span class="arrow">→</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="container">
+      <h2>Bereit, loszulegen?</h2>
+      <p>Kontaktieren Sie uns noch heute für ein kostenloses und unverbindliches Angebot. Wir melden uns schnell bei Ihnen.</p>
+      <button class="btn btn-white" onclick="openContact()">Jetzt Angebot einholen</button>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ═══════════════ LEISTUNGEN PAGE ═══════════════ -->
+<div class="page" id="leistungen">
+  <div class="page-hero">
+    <div class="container">
+      <div class="eyebrow" style="color:rgba(255,255,255,.55)">Übersicht</div>
+      <h1>Leistungen</h1>
+      <p>Alles, was wir für Sie erledigen – professionell, fair und zuverlässig.</p>
+    </div>
+  </div>
+  <div class="container">
+    <!-- Umzug -->
+    <div class="svc-row">
+      <div class="svc-row-inner">
+        <div class="svc-row-img" style="background:linear-gradient(135deg,#1e3b1a,#2d5227)">
+          <svg viewBox="0 0 24 24" style="width:72px;height:72px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.3"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="svc-content">
+          <div class="eyebrow">Leistung 01</div>
+          <h2>Umzug &amp; Transport</h2>
+          <p>Ein Umzug soll stressfrei ablaufen – wir kümmern uns darum. Egal ob kompletter Wohnungswechsel oder nur ein einzelnes Möbelstück: Wir transportieren zuverlässig und sicher, vom Sofa bis zum Klavier.</p>
+          <ul class="check-list">
+            <li>Komplette Wohnungs- &amp; Hausumzüge</li>
+            <li>Einzelne Möbelstücke &amp; Sperrgut</li>
+            <li>Klaviertransport &amp; Sondertransporte</li>
+            <li>Pünktlich, sorgfältig und diskret</li>
+          </ul>
+          <button class="btn btn-green" onclick="show('umzug')">Mehr erfahren →</button>
+        </div>
+      </div>
+    </div>
+    <!-- Entrümpelung -->
+    <div class="svc-row">
+      <div class="svc-row-inner rev">
+        <div class="svc-row-img" style="background:linear-gradient(135deg,#2d3a1a,#4a5a27)">
+          <svg viewBox="0 0 24 24" style="width:72px;height:72px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.3"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+        <div class="svc-content">
+          <div class="eyebrow">Leistung 02</div>
+          <h2>Entrümpelung &amp; Haushaltsauflösung</h2>
+          <p>Ob Keller, Dachboden, Wohnung oder ein komplettes Haus – wir schaffen Platz, wo er gebraucht wird. Wir arbeiten gründlich, diskret und hinterlassen die Räume besenrein.</p>
+          <ul class="check-list">
+            <li>Keller, Dachböden, Garagen &amp; Scheunen</li>
+            <li>Komplette Wohnungen &amp; Häuser</li>
+            <li>Messie-Haushalte – kein Problem</li>
+            <li>Fachgerechter Abtransport &amp; Entsorgung</li>
+          </ul>
+          <button class="btn btn-green" onclick="show('entruempelung')">Mehr erfahren →</button>
+        </div>
+      </div>
+    </div>
+    <!-- Gartenarbeit -->
+    <div class="svc-row">
+      <div class="svc-row-inner">
+        <div class="svc-row-img" style="background:linear-gradient(135deg,#1a3a2a,#27573a)">
+          <svg viewBox="0 0 24 24" style="width:72px;height:72px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.3"><path d="M12 22V12"/><path d="M12 12C12 12 7 9 5 5c5 0 7 7 7 7z"/><path d="M12 12C12 12 17 9 19 5c-5 0-7 7-7 7z"/><path d="M5 22h14"/></svg>
+        </div>
+        <div class="svc-content">
+          <div class="eyebrow">Leistung 03</div>
+          <h2>Gartenarbeit</h2>
+          <p>Gartenarbeit kann anstrengend und zeitraubend sein – wir nehmen Ihnen diese Arbeit ab. Von einem kleinen Stück Rasen bis zur kompletten Außenanlage: schnell, zuverlässig und sauber.</p>
+          <ul class="check-list">
+            <li>Rasenmähen &amp; Rasenpflege</li>
+            <li>Heckenschnitt &amp; Hecken entfernen</li>
+            <li>Büsche &amp; kleine Bäume fällen</li>
+            <li>Grünschnitt-Abtransport &amp; Entsorgung</li>
+          </ul>
+          <button class="btn btn-green" onclick="show('gartenarbeit')">Mehr erfahren →</button>
+        </div>
+      </div>
+    </div>
+    <!-- Winterdienst -->
+    <div class="svc-row">
+      <div class="svc-row-inner rev">
+        <div class="svc-row-img" style="background:linear-gradient(135deg,#1a2a3a,#274557)">
+          <svg viewBox="0 0 24 24" style="width:72px;height:72px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.3"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="5.64" y1="5.64" x2="18.36" y2="18.36"/><line x1="18.36" y1="5.64" x2="5.64" y2="18.36"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="svc-content">
+          <div class="eyebrow">Leistung 04</div>
+          <h2>Winterdienst</h2>
+          <p>Damit Sie und Ihre Besucher sicher durch den Winter kommen: Wir räumen Schnee, streuen Salz und Sand und sorgen dafür, dass Ihre Wege und Zufahrten jederzeit sicher begehbar sind.</p>
+          <ul class="check-list">
+            <li>Schneeräumung von Gehwegen &amp; Einfahrten</li>
+            <li>Abstumpfen mit Salz &amp; Splitt</li>
+            <li>Treppen, Terrassen &amp; Parkplätze</li>
+            <li>Zuverlässiger Frühdienst bei Bedarf</li>
+          </ul>
+          <button class="btn btn-green" onclick="show('winterdienst')">Mehr erfahren →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="container">
+      <h2>Kostenloses Angebot einholen</h2>
+      <p>Kein Auftrag ist zu groß oder zu klein. Sprechen Sie uns an – wir helfen gerne!</p>
+      <button class="btn btn-white" onclick="openContact()">Jetzt anfragen</button>
+    </div>
+  </div>
+</div><!-- /leistungen -->
+
+<!-- ═══════════════ UMZUG PAGE ═══════════════ -->
+<div class="page" id="umzug">
+  <div class="detail-hero">
+    <div class="container">
+      <div class="detail-hero-inner">
+        <div>
+          <div class="eyebrow" style="color:rgba(255,255,255,.5)">Leistung</div>
+          <h1>Umzug &amp; Transport</h1>
+          <p class="lead">Ein Umzug ist immer eine besondere Situation – wir sorgen dafür, dass er für Sie so stressfrei wie möglich abläuft. Organisation und Durchführung – zuverlässig und mit größter Sorgfalt.</p>
+          <button class="btn btn-white" onclick="openContact()">Angebot einholen</button>
+        </div>
+        <div class="hero-icon-box">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-block">
+          <h2>Ihr Umzug in guten Händen</h2>
+          <p>Neben kompletten Umzügen bieten wir auch flexible Transporte aller Art an – vom einzelnen Möbelstück bis hin zu speziellen Gegenständen wie Klavieren oder großen Elektrogeräten.</p>
+          <p>Dabei legen wir höchsten Wert auf Pünktlichkeit, Sorgfalt und Diskretion. Mit Ihren privaten Gegenständen gehen wir respektvoll um, als wären es unsere eigenen.</p>
+          <p>Unser Team arbeitet schnell und effizient – damit Ihr Umzugstag kürzer dauert, als Sie es befürchten, und Sie sich schnell in Ihrem neuen Zuhause einrichten können.</p>
+        </div>
+        <div class="detail-block">
+          <h2>Was wir übernehmen</h2>
+          <ul class="feat-list">
+            <li><span class="ck"></span>Komplette Wohnungs- &amp; Hausumzüge</li>
+            <li><span class="ck"></span>Einzeltransporte – vom Sofa bis zum Klavier</li>
+            <li><span class="ck"></span>Büro- &amp; Firmenumzüge</li>
+            <li><span class="ck"></span>Sondertransporte &amp; Schwerguttransporte</li>
+            <li><span class="ck"></span>Be- und Entladen von Containern</li>
+            <li><span class="ck"></span>Möbelmontage auf Wunsch</li>
+            <li><span class="ck"></span>Sichere Verpackung sensibler Gegenstände</li>
+            <li><span class="ck"></span>Entsorgung alter Möbel &amp; Einrichtung</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-band">
+    <div class="container">
+      <h2>Umzug planen?</h2>
+      <p>Melden Sie sich jetzt für ein kostenloses und unverbindliches Angebot. Wir sind schnell und fair.</p>
+      <button class="btn btn-white" onclick="openContact()">Jetzt anfragen</button>
+    </div>
+  </div>
+</div><!-- /umzug -->
+
+<!-- ═══════════════ ENTRÜMPELUNG PAGE ═══════════════ -->
+<div class="page" id="entruempelung">
+  <div class="detail-hero">
+    <div class="container">
+      <div class="detail-hero-inner">
+        <div>
+          <div class="eyebrow" style="color:rgba(255,255,255,.5)">Leistung</div>
+          <h1>Entrümpelung &amp; Haushaltsauflösung</h1>
+          <p class="lead">Ob komplette Häuser, Wohnungen, einzelne Zimmer, Dachböden, Keller, Garagen oder sogar Scheunen – wir übernehmen jede Art von Entrümpelung und Haushaltsauflösung.</p>
+          <button class="btn btn-white" onclick="openContact()">Angebot einholen</button>
+        </div>
+        <div class="hero-icon-box">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-block">
+          <h2>Wir schaffen Platz</h2>
+          <p>Wir kümmern uns um alles: von der Organisation des passenden Equipments über den Abtransport bis hin zur fachgerechten Entsorgung. Nach getaner Arbeit hinterlassen wir das Objekt selbstverständlich besenrein, damit Sie es sofort wieder nutzen oder übergeben können.</p>
+          <p>Unser Ziel ist es, den gesamten Ablauf für Sie so unkompliziert wie möglich zu gestalten. Auch Messie-Haushalte sind für uns kein Problem – wir arbeiten diskret und ohne Wertung.</p>
+          <p>Durch unser zuverlässiges Netzwerk an Entsorgungspartnern gewährleisten wir eine umweltgerechte und gesetzeskonforme Entsorgung aller Gegenstände.</p>
+        </div>
+        <div class="detail-block">
+          <h2>Was wir räumen</h2>
+          <ul class="feat-list">
+            <li><span class="ck"></span>Komplette Häuser &amp; Wohnungen</li>
+            <li><span class="ck"></span>Keller &amp; Dachböden</li>
+            <li><span class="ck"></span>Garagen &amp; Scheunen</li>
+            <li><span class="ck"></span>Messie-Haushalte</li>
+            <li><span class="ck"></span>Gewerbliche Objekte</li>
+            <li><span class="ck"></span>Hinterlassenschaften nach Mietausfällen</li>
+            <li><span class="ck"></span>Fachgerechter Abtransport &amp; Entsorgung</li>
+            <li><span class="ck"></span>Übergabe besenrein</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-band">
+    <div class="container">
+      <h2>Entrümpelung nötig?</h2>
+      <p>Wir schauen uns das gerne an und erstellen Ihnen ein faires Angebot – kostenfrei und unverbindlich.</p>
+      <button class="btn btn-white" onclick="openContact()">Jetzt anfragen</button>
+    </div>
+  </div>
+</div><!-- /entruempelung -->
+
+<!-- ═══════════════ GARTENARBEIT PAGE ═══════════════ -->
+<div class="page" id="gartenarbeit">
+  <div class="detail-hero">
+    <div class="container">
+      <div class="detail-hero-inner">
+        <div>
+          <div class="eyebrow" style="color:rgba(255,255,255,.5)">Leistung</div>
+          <h1>Gartenarbeit</h1>
+          <p class="lead">Von einem kleinen Stück Rasen über Heckenschnitt bis hin zum kompletten Entfernen von Hecken, Büschen oder auch kleinen Bäumen – wir übernehmen alles flexibel und mit dem passenden Equipment.</p>
+          <button class="btn btn-white" onclick="openContact()">Angebot einholen</button>
+        </div>
+        <div class="hero-icon-box">
+          <svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 12 7 9 5 5c5 0 7 7 7 7z"/><path d="M12 12C12 12 17 9 19 5c-5 0-7 7-7 7z"/><path d="M5 22h14"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-block">
+          <h2>Ihr Garten in besten Händen</h2>
+          <p>Gartenarbeit kann anstrengend und zeitraubend sein – wir nehmen Ihnen diese Arbeit ab. Den anfallenden Grünschnitt transportieren wir zuverlässig ab und sorgen für eine fachgerechte Entsorgung.</p>
+          <p>Sie müssen sich um nichts kümmern und können Ihre Außenanlage wieder in vollen Zügen genießen, ohne sich die Hände schmutzig zu machen.</p>
+          <p>Egal ob einmalige Saisonarbeit oder regelmäßige Gartenpflege – wir passen uns Ihren Bedürfnissen an und bieten flexible Einsatzzeiten.</p>
+        </div>
+        <div class="detail-block">
+          <h2>Unsere Gartenleistungen</h2>
+          <ul class="feat-list">
+            <li><span class="ck"></span>Rasenmähen &amp; Rasenpflege</li>
+            <li><span class="ck"></span>Heckenschnitt (einmalig oder regelmäßig)</li>
+            <li><span class="ck"></span>Hecken vollständig entfernen</li>
+            <li><span class="ck"></span>Büsche &amp; Sträucher schneiden oder roden</li>
+            <li><span class="ck"></span>Kleine Bäume fällen</li>
+            <li><span class="ck"></span>Grünschnitt-Abtransport &amp; Entsorgung</li>
+            <li><span class="ck"></span>Unkrautentfernung</li>
+            <li><span class="ck"></span>Herbstlaub entsorgen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-band">
+    <div class="container">
+      <h2>Garten aufräumen lassen?</h2>
+      <p>Kein Job zu groß, keiner zu klein. Schreiben Sie uns – wir melden uns umgehend zurück.</p>
+      <button class="btn btn-white" onclick="openContact()">Jetzt anfragen</button>
+    </div>
+  </div>
+</div><!-- /gartenarbeit -->
+
+<!-- ═══════════════ WINTERDIENST PAGE ═══════════════ -->
+<div class="page" id="winterdienst">
+  <div class="detail-hero" style="background:linear-gradient(135deg,#1a2a3a,#1e3b1a)">
+    <div class="container">
+      <div class="detail-hero-inner">
+        <div>
+          <div class="eyebrow" style="color:rgba(255,255,255,.5)">Leistung</div>
+          <h1>Winterdienst</h1>
+          <p class="lead">Schnee und Eis können zur echten Gefahr werden. Wir sorgen dafür, dass Ihre Wege, Einfahrten und Zugänge auch im tiefsten Winter sicher begehbar und befahrbar bleiben.</p>
+          <button class="btn btn-white" onclick="openContact()">Angebot einholen</button>
+        </div>
+        <div class="hero-icon-box">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="5.64" y1="5.64" x2="18.36" y2="18.36"/><line x1="18.36" y1="5.64" x2="5.64" y2="18.36"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-block">
+          <h2>Sicher durch den Winter</h2>
+          <p>Als Grundstückseigentümer oder Mieter tragen Sie die Verkehrssicherungspflicht für Ihre Gehwege und Einfahrten. Wir nehmen Ihnen diese Verantwortung ab – zuverlässig und pünktlich.</p>
+          <p>Bei Bedarf rücken wir früh morgens aus, noch bevor der Berufsverkehr beginnt. Schneeräumung, Streuung und Enteisen – wir bringen das passende Equipment für jede Situation mit.</p>
+          <p>Ob einmaliger Einsatz nach einem starken Schneefall oder saisonaler Dauerdienst: Wir bieten flexible Konditionen, die zu Ihrem Bedarf passen.</p>
+        </div>
+        <div class="detail-block">
+          <h2>Unsere Winterleistungen</h2>
+          <ul class="feat-list">
+            <li><span class="ck"></span>Schneeräumung von Gehwegen &amp; Bürgersteigen</li>
+            <li><span class="ck"></span>Einfahrten &amp; Garagenzufahrten</li>
+            <li><span class="ck"></span>Treppen, Rampen &amp; Zugänge</li>
+            <li><span class="ck"></span>Parkplätze &amp; Betriebsgelände</li>
+            <li><span class="ck"></span>Abstumpfen mit Salz, Splitt oder Sand</li>
+            <li><span class="ck"></span>Enteisen von Flächen</li>
+            <li><span class="ck"></span>Frühdienst auf Anfrage</li>
+            <li><span class="ck"></span>Saison- oder Einzelbeauftragung</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-band" style="background:#1e3b1a">
+    <div class="container">
+      <h2>Winter naht – sind Sie vorbereitet?</h2>
+      <p>Sichern Sie sich jetzt Ihren Winterdienst. Rufen Sie uns an oder schreiben Sie uns eine Nachricht.</p>
+      <button class="btn btn-white" onclick="openContact()">Jetzt anfragen</button>
+    </div>
+  </div>
+</div><!-- /winterdienst -->
+
+<!-- ═══════════════ ÜBER UNS ═══════════════ -->
+<div class="page" id="ueber-uns">
+  <div class="page-hero">
+    <div class="container">
+      <div class="eyebrow" style="color:rgba(255,255,255,.55)">Wir stellen uns vor</div>
+      <h1>Über uns</h1>
+      <p>Wer wir sind und was uns antreibt.</p>
+    </div>
+  </div>
+  <div class="page-section">
+    <div class="container">
+      <div class="ueber-wrap">
+        <h2>Heimathelfer GbR – Flöß &amp; Denejko</h2>
+        <p>Wir sind ein junges, engagiertes Unternehmen aus der Region und stehen für unkomplizierte, zuverlässige Dienstleistungen rund um Umzug, Entrümpelung, Garten und Winterdienst.</p>
+        <p>Was uns auszeichnet: Wir packen selbst mit an. Kein Aufgabe ist zu groß oder zu klein, und wir behandeln die Gegenstände und Eigentümer stets mit dem nötigen Respekt. Das spiegelt sich in unseren Kundenbewertungen wider – eine 5,0-Sterne-Bewertung auf Google, die wir uns durch echte Arbeit verdient haben.</p>
+
+        <div class="values-grid">
+          <div class="val-card">
+            <div class="val-ic">🤝</div>
+            <div class="val-title">Zuverlässigkeit</div>
+            <p class="val-text">Wir halten, was wir versprechen. Pünktlichkeit und Verlässlichkeit sind für uns selbstverständlich.</p>
+          </div>
+          <div class="val-card">
+            <div class="val-ic">💪</div>
+            <div class="val-title">Einsatzbereitschaft</div>
+            <p class="val-text">Wir packen an – egal ob Schmutzwäsche, schwere Möbel oder winterliche Kälte.</p>
+          </div>
+          <div class="val-card">
+            <div class="val-ic">⚖️</div>
+            <div class="val-title">Fairness</div>
+            <p class="val-text">Transparente Preise ohne versteckte Kosten. Kein Auftrag zu groß, kein Preis zu hoch.</p>
+          </div>
+        </div>
+
+        <h2>Unser Team</h2>
+        <p>Hinter Heimathelfer GbR stehen Herrn Flöß und Herr Denejko – zwei Männer mit einem Anspruch: die Dinge richtig zu machen. Zusammen mit ihrem Team sind sie seit 2025 in der Region unterwegs und haben sich einen Namen für saubere, schnelle und zuverlässige Arbeit gemacht.</p>
+        <p>Ob beim Klaviertransport bei minus 8 Grad oder beim Heckenschnitt im Hochsommer – die Heimathelfer sind da, wenn man sie braucht.</p>
+
+        <h2>Kontakt</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="ic">📞</div>
+            <h3>Telefon</h3>
+            <p>Rufen Sie uns einfach an – wir helfen direkt weiter.</p>
+          </div>
+          <div class="contact-card">
+            <div class="ic">📧</div>
+            <h3>E-Mail</h3>
+            <p>Senden Sie uns Ihre Anfrage – wir antworten schnell.</p>
+          </div>
+          <div class="contact-card">
+            <div class="ic">📍</div>
+            <h3>Region</h3>
+            <p>Wir sind in Ihrer Region aktiv. Sprechen Sie uns an!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /ueber-uns -->
+
+<!-- ═══════════════ IMPRESSUM ═══════════════ -->
+<div class="page" id="impressum">
+  <div class="page-hero">
+    <div class="container">
+      <h1>Impressum</h1>
+      <p>Gesetzlich vorgeschriebene Angaben gemäß § 5 TMG.</p>
+    </div>
+  </div>
+  <div class="page-section">
+    <div class="container">
+      <div class="impr-wrap">
+        <h2>Angaben gemäß § 5 TMG</h2>
+        <p><strong>Heimathelfer GbR</strong><br>Flöß &amp; Denejko</p>
+
+        <h2>Vertreten durch</h2>
+        <p>Die Gesellschafter der Heimathelfer GbR<br>Herr Flöß &amp; Herr Denejko</p>
+
+        <h2>Kontakt</h2>
+        <p>Für Kontaktdaten wenden Sie sich bitte direkt an uns über unser Angebotsformular oder per Telefon.</p>
+
+        <h2>Umsatzsteuer-ID</h2>
+        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: auf Anfrage erhältlich.</p>
+
+        <h2>Haftungsausschluss</h2>
+        <h2>Haftung für Inhalte</h2>
+        <p>Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.</p>
+
+        <h2>Urheberrecht</h2>
+        <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+
+        <h2>Datenschutz</h2>
+        <p>Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder E-Mail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.</p>
+      </div>
+    </div>
+  </div>
+</div><!-- /impressum -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="cursor:pointer" onclick="show('home')">
+          <svg width="40" height="34" viewBox="0 0 52 44" fill="none"><path d="M26 3L4 20h4v18h36V20h4L26 3z" fill="#4e8c45"/><rect x="18" y="26" width="8" height="12" rx="1" fill="#a8c89e" fill-opacity=".6"/><rect x="30" y="23" width="7" height="7" rx="1" fill="#a8c89e" fill-opacity=".6"/><rect x="6" y="30" width="14" height="8" rx="1.5" fill="#f0c080" fill-opacity=".7"/><circle cx="9" cy="39" r="2.5" fill="#1e3b1a"/><circle cx="17" cy="39" r="2.5" fill="#1e3b1a"/></svg>
+          <div class="logo-text">
+            <span class="ft-logo-name">Heimathelfer GbR</span>
+            <span class="ft-logo-sub">Flöß &amp; Denejko</span>
+          </div>
+        </div>
+        <p class="ft-p">Ihr Partner für Entrümpelungen, Umzüge, Gartenarbeit und Winterdienst in Ihrer Region. Zuverlässig, fair, unkompliziert.</p>
+      </div>
+      <div>
+        <div class="ft-heading">Leistungen</div>
+        <ul class="ft-links">
+          <li><span onclick="show('umzug')">Umzug &amp; Transport</span></li>
+          <li><span onclick="show('entruempelung')">Entrümpelung</span></li>
+          <li><span onclick="show('gartenarbeit')">Gartenarbeit</span></li>
+          <li><span onclick="show('winterdienst')">Winterdienst</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-heading">Unternehmen</div>
+        <ul class="ft-links">
+          <li><span onclick="show('home')">Startseite</span></li>
+          <li><span onclick="show('ueber-uns')">Über uns</span></li>
+          <li><span onclick="show('impressum')">Impressum</span></li>
+          <li><span onclick="openContact()">Kontakt &amp; Angebot</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2026 Heimathelfer GbR Flöß &amp; Denejko. Alle Rechte vorbehalten.</p>
+      <p style="display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.5)">
+        <span style="color:#f4a820">★★★★★</span> 5,0 auf Google
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ CONTACT MODAL ═══════════════ -->
+<div id="contactModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;align-items:center;justify-content:center;padding:20px">
+  <div style="background:var(--white);border-radius:20px;max-width:480px;width:100%;padding:36px;position:relative;max-height:90vh;overflow-y:auto">
+    <button onclick="closeContact()" style="position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border:none">✕</button>
+    <div class="eyebrow" style="margin-bottom:8px">Kostenlos &amp; unverbindlich</div>
+    <h2 style="font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:20px">Angebot einholen</h2>
+    <form onsubmit="submitForm(event)">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <label style="font-size:13px;font-weight:600;color:var(--gray);display:block;margin-bottom:5px">Ihr Name *</label>
+          <input type="text" required placeholder="Max Mustermann" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div>
+          <label style="font-size:13px;font-weight:600;color:var(--gray);display:block;margin-bottom:5px">Telefon oder E-Mail *</label>
+          <input type="text" required placeholder="0176 ... oder name@mail.de" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div>
+          <label style="font-size:13px;font-weight:600;color:var(--gray);display:block;margin-bottom:5px">Leistung</label>
+          <select style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:inherit;outline:none;background:var(--white);transition:border-color .2s" onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--border)'">
+            <option>Bitte wählen...</option>
+            <option>Umzug &amp; Transport</option>
+            <option>Entrümpelung &amp; Haushaltsauflösung</option>
+            <option>Gartenarbeit</option>
+            <option>Winterdienst</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:13px;font-weight:600;color:var(--gray);display:block;margin-bottom:5px">Nachricht</label>
+          <textarea placeholder="Kurze Beschreibung Ihres Auftrags..." rows="4" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:inherit;outline:none;resize:vertical;transition:border-color .2s" onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;margin-top:4px">Anfrage absenden</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <script>
-/* ============================================================
-   DATEN — hier stehen alle Quizzes.
-   Jede Frage: { q: "Frage", a: [["Antwort", Punkte], ...] }
-   Punkte 0–3. Max pro Quiz = 15 × 3 = 45.
-   ============================================================ */
-const QUIZZES = [
-{
-  id:"alkohol",
-  title:"Alkohol",
-  teaser:"Wie ehrlich ist deine Beziehung zum Trinken — wirklich?",
-  accent:"#d4a04c", soft:"rgba(212,160,76,.14)",
-  questions:[
-    {q:"Wie oft trinkst du Alkohol?",a:[["Selten bis nie",0],["1–2× im Monat",1],["1–2× die Woche",2],["Fast täglich",3]]},
-    {q:"Wie viele Gläser sind ein „normaler” Abend für dich?",a:[["Eins, wenn überhaupt",0],["Zwei bis drei",1],["Vier bis fünf",2],["Ich zähle nicht mehr",3]]},
-    {q:"Trinkst du manchmal allein, ohne Anlass?",a:[["Nie",0],["Sehr selten",1],["Kommt vor",2],["Regelmäßig",3]]},
-    {q:"Trinkst du, um runterzukommen oder etwas wegzudrücken?",a:[["Nein",0],["Selten",1],["Öfter, als ich zugebe",2],["Das ist der Hauptgrund",3]]},
-    {q:"Hast du dir schon vorgenommen, weniger zu trinken?",a:[["Nie nötig gewesen",0],["Einmal kurz",1],["Mehrmals",2],["Ständig — klappt nie",3]]},
-    {q:"Wie fühlst du dich am Morgen danach?",a:[["Normal",0],["Etwas müde",1],["Schuldig oder leer",2],["Ich will mich nicht erinnern",3]]},
-    {q:"Hat dich jemand schon auf dein Trinken angesprochen?",a:[["Nie",0],["Im Spaß",1],["Ja, ernst gemeint",2],["Mehrere Menschen",3]]},
-    {q:"Trinkst du mehr, wenn es dir schlecht geht?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Immer",3]]},
-    {q:"Verheimlichst du, wie viel du trinkst?",a:[["Nie",0],["Selten",1],["Manchmal",2],["Eigentlich immer",3]]},
-    {q:"Wie wäre ein Monat komplett ohne Alkohol für dich?",a:[["Problemlos",0],["Ungewohnt",1],["Schwer",2],["Kaum vorstellbar",3]]},
-    {q:"Hast du wegen Alkohol schon etwas verpasst oder vergessen?",a:[["Nie",0],["Einmal",1],["Ein paar Mal",2],["Häufiger",3]]},
-    {q:"Was passiert, wenn auf einer Feier kein Alkohol da ist?",a:[["Egal",0],["Schade, aber ok",1],["Ich werde unruhig",2],["Ich gehe oder besorge welchen",3]]},
-    {q:"Trinkst du schneller, wenn niemand zusieht?",a:[["Nein",0],["Vielleicht",1],["Ja",2],["Definitiv",3]]},
-    {q:"Denkst du tagsüber ans nächste Glas?",a:[["Nie",0],["Selten",1],["Manchmal",2],["Oft",3]]},
-    {q:"Wenn du ganz ehrlich bist: hast du es noch im Griff?",a:[["Komplett",0],["Meistens",1],["Manchmal nicht",2],["Ehrlich? Nein",3]]}
-  ],
-  results:[
-    {max:11,title:"Du hast es im Griff",verdict:"Alkohol spielt in deinem Leben eine Nebenrolle, keine Hauptrolle. Du trinkst, wenn du willst — nicht, weil du musst. Das ist die gesündeste Beziehung, die man zu Alkohol haben kann. Behalt das Gefühl im Kopf, denn es ist leichter zu verlieren, als man denkt.",support:""},
-    {max:22,title:"Ein leises Muster",verdict:"Noch ist nichts außer Kontrolle, aber ein paar deiner Antworten zeigen ein Muster: Du greifst zum Glas, wenn etwas drückt. Das ist menschlich — aber es ist auch genau der Punkt, an dem aus Gewohnheit Abhängigkeit wird. Achte darauf, ob das Trinken Probleme löst oder nur verschiebt.",support:""},
-    {max:33,title:"Hier wird's ehrlich",verdict:"Viele deiner Antworten deuten darauf hin, dass Alkohol mehr Raum einnimmt, als dir lieb ist. Das Verheimlichen, das Trinken gegen Gefühle, das „im Griff haben wollen” — das sind keine Kleinigkeiten. Das ist kein Urteil über dich als Mensch. Aber es ist ein Signal, das du nicht überhören solltest.",support:"<b>Wenn du willst, dass sich was ändert:</b> Du musst das nicht allein lösen. In Deutschland erreichst du die Sucht & Drogen Hotline kostenlos unter 01806 313031, anonym und ohne Bewertung."},
-    {max:45,title:"Zeit, hinzusehen",verdict:"Deine Antworten zeichnen ein deutliches Bild — und ein Teil von dir wusste das vermutlich schon, bevor du diesen Test gemacht hast. Das braucht Mut zuzugeben. Du bist kein schlechter Mensch und nicht schwach. Sucht ist eine Krankheit, kein Charakterfehler. Aber sie wird selten von allein besser.",support:"<b>Bitte hol dir Unterstützung.</b> Die Sucht & Drogen Hotline (01806 313031) ist kostenlos, anonym und rund um die Uhr da. Der erste Anruf ist der schwerste — und der wichtigste."}
-  ]
-},
-{
-  id:"rauchen",
-  title:"Rauchen",
-  teaser:"Was die Zigarette wirklich für dich ist.",
-  accent:"#c75c3a", soft:"rgba(199,92,58,.15)",
-  questions:[
-    {q:"Wie viel rauchst du am Tag?",a:[["Gar nicht / nur selten",0],["Ein paar wenige",1],["Eine halbe Schachtel",2],["Eine Schachtel oder mehr",3]]},
-    {q:"Wann brauchst du die erste Zigarette?",a:[["Brauche keine",0],["Irgendwann am Tag",1],["Nach dem Essen / Kaffee",2],["Direkt nach dem Aufwachen",3]]},
-    {q:"Was fühlst du beim Rauchen wirklich?",a:[["Nicht viel",0],["Kurze Pause",1],["Beruhigung, Erleichterung",2],["Erst dann fühle ich mich „normal”",3]]},
-    {q:"Rauchst du, wenn du gestresst bist?",a:[["Nein",0],["Manchmal",1],["Meistens",2],["Stress = Zigarette, automatisch",3]]},
-    {q:"Hast du schon versucht aufzuhören?",a:[["Nie geraucht / nie nötig",0],["Einmal kurz",1],["Mehrmals",2],["Oft — es hält nie",3]]},
-    {q:"Wie fühlt es sich an, ohne Zigaretten dazustehen?",a:[["Egal",0],["Etwas unruhig",1],["Nervös",2],["Panisch, ich besorge welche",3]]},
-    {q:"Rauchst du auch, wenn du eigentlich gar keine Lust hast?",a:[["Nie",0],["Selten",1],["Oft",2],["Ständig, aus Gewohnheit",3]]},
-    {q:"Was denkst du, wenn du an die gesundheitlichen Folgen denkst?",a:[["Betrifft mich kaum",0],["Verdränge ich",1],["Macht mir Angst",2],["Ich will nicht dran denken",3]]},
-    {q:"Rauchst du heimlich oder verharmlost du, wie viel?",a:[["Nein",0],["Manchmal",1],["Öfter",2],["Eigentlich immer",3]]},
-    {q:"Womit verbindest du das Rauchen am stärksten?",a:[["Mit nichts Besonderem",0],["Mit Pausen",1],["Mit Gefühlen / Einsamkeit",2],["Es füllt eine Leere",3]]},
-    {q:"Wie reagierst du, wenn jemand dich ums Aufhören bittet?",a:[["Hab keinen Anlass",0],["Denke kurz drüber nach",1],["Werde defensiv",2],["Ignoriere es",3]]},
-    {q:"Gibt dir das Rauchen das Gefühl von Kontrolle?",a:[["Nein",0],["Vielleicht",1],["Ja, ein bisschen",2],["Es ist das Einzige, das mir gehört",3]]},
-    {q:"Wie oft denkst du an die nächste Zigarette?",a:[["Nie",0],["Selten",1],["Mehrmals am Tag",2],["Ständig im Hinterkopf",3]]},
-    {q:"Was würdest du verlieren, wenn du aufhörst?",a:[["Nichts",0],["Eine Gewohnheit",1],["Meinen Ruhepol",2],["Einen Teil von mir",3]]},
-    {q:"Ehrlich: rauchst du, weil du willst — oder weil du musst?",a:[["Weil ich will",0],["Eher will",1],["Eher muss",2],["Ich muss",3]]}
-  ],
-  results:[
-    {max:11,title:"Locker dabei",verdict:"Die Zigarette hat keine Macht über dich. Du rauchst — wenn überhaupt — aus Lust, nicht aus Zwang. Das ist die Position, von der aus Aufhören noch leicht ist, falls du je willst. Der Körper vergisst schnell, wenn er gar nicht erst gewöhnt wird.",support:""},
-    {max:22,title:"Mehr Gewohnheit als Genuss",verdict:"Das Rauchen ist bei dir schon mit Routinen verknüpft — Kaffee, Pause, Stress. Noch ist es kontrollierbar, aber genau diese Verknüpfungen sind es, die das Aufhören später schwer machen. Frag dich ehrlich: rauchst du noch, weil es dir gefällt, oder weil der Moment es „verlangt”?",support:""},
-    {max:33,title:"Die Zigarette führt",verdict:"Deine Antworten zeigen, dass das Rauchen mehr ist als eine Angewohnheit — es ist ein Werkzeug gegen Stress, Leere oder Gefühle geworden. Das ist der Punkt, an dem Nikotin nicht mehr nur körperlich bindet, sondern emotional. Das macht es schwerer, aber nicht unmöglich.",support:"<b>Falls du aufhören willst:</b> Die BZgA-Telefonberatung zur Rauchentwöhnung ist kostenlos unter 0800 8 313131 erreichbar — ohne Druck, nur Unterstützung."},
-    {max:45,title:"Es hat dich",verdict:"Ein großer Teil von dir weiß, dass es nicht mehr deine Entscheidung ist, sondern die der Zigarette. Das letzte Antwortmuster — „ein Teil von mir”, „ich muss” — sagt viel. Das ist keine Schwäche. Nikotin ist eine der hartnäckigsten Abhängigkeiten überhaupt. Du hast es nicht versagt — die Substanz ist einfach stark.",support:"<b>Du musst da nicht allein durch.</b> Die kostenlose Rauchfrei-Beratung der BZgA (0800 8 313131) hilft dir, einen realistischen Plan zu machen. Rückfälle gehören dazu — sie sind kein Scheitern."}
-  ]
-},
-{
-  id:"liebe",
-  title:"Liebe",
-  teaser:"Wie du wirklich liebst — und wovor du dich versteckst.",
-  accent:"#c8546b", soft:"rgba(200,84,107,.15)",
-  questions:[
-    {q:"Was passiert, wenn dir jemand zu nah kommt?",a:[["Ich lasse es zu",0],["Ich genieße es vorsichtig",1],["Ich werde unruhig",2],["Ich ziehe mich zurück",3]]},
-    {q:"Wie gehst du mit „Ich liebe dich” um?",a:[["Sage es ehrlich",0],["Brauche etwas Zeit",1],["Es fällt mir schwer",2],["Ich kann es kaum aussprechen",3]]},
-    {q:"Was glaubst du tief drin über dich in einer Beziehung?",a:[["Ich bin liebenswert",0],["Meistens schon",1],["Ich bin schwer zu lieben",2],["Irgendwann gehen alle",3]]},
-    {q:"Wie reagierst du auf Streit?",a:[["Wir reden es aus",0],["Ich brauche kurz Abstand",1],["Ich mache dicht",2],["Ich denke ans Schlussmachen",3]]},
-    {q:"Klammerst du oder stößt du weg?",a:[["Weder noch",0],["Mal so, mal so",1],["Ich klammere",2],["Ich stoße weg, bevor es weh tut",3]]},
-    {q:"Was machst du, wenn jemand sich nicht meldet?",a:[["Bleibe ruhig",0],["Werde leicht nervös",1],["Denke, ich hab was falsch gemacht",2],["Spirale aus Angst",3]]},
-    {q:"Wie ehrlich zeigst du, wie es dir wirklich geht?",a:[["Ganz offen",0],["Ziemlich",1],["Nur ein Teil",2],["Ich verstecke das Echte",3]]},
-    {q:"Bleibst du in Beziehungen, die dir nicht guttun?",a:[["Nein",0],["Selten",1],["Schon mal",2],["Immer wieder",3]]},
-    {q:"Was glaubst du, musst du tun, um geliebt zu werden?",a:[["Einfach ich sein",0],["Mich etwas anstrengen",1],["Mich anpassen",2],["Mich aufgeben",3]]},
-    {q:"Wie fühlt sich Alleinsein für dich an?",a:[["Friedlich",0],["Okay",1],["Schwer auszuhalten",2],["Wie Versagen",3]]},
-    {q:"Vertraust du, dass jemand bleibt?",a:[["Ja",0],["Meistens",1],["Schwer",2],["Nie ganz",3]]},
-    {q:"Was wiederholt sich in deinen Beziehungen?",a:[["Nichts Auffälliges",0],["Kleine Muster",1],["Dieselben Enttäuschungen",2],["Immer derselbe Schmerz",3]]},
-    {q:"Wenn jemand dich wirklich gut behandelt — was denkst du?",a:[["Das tut gut",0],["Schön, ungewohnt",1],["Was will der wirklich?",2],["Das halte ich nicht aus",3]]},
-    {q:"Wovor hast du in der Liebe am meisten Angst?",a:[["Vor wenig",0],["Vor Streit",1],["Verlassen zu werden",2],["Nicht genug zu sein",3]]},
-    {q:"Ganz ehrlich: lässt du dich überhaupt richtig lieben?",a:[["Ja",0],["Meistens",1],["Selten",2],["Nein, ich lasse es nicht zu",3]]}
-  ],
-  results:[
-    {max:11,title:"Du liebst mit offenen Händen",verdict:"Du kannst dich zeigen, vertrauen und Nähe zulassen, ohne dich darin zu verlieren. Das ist selten und wertvoll. Liebe ist für dich kein Kampf ums Überleben, sondern ein Ort, an dem du atmen kannst. Beschütze diese Fähigkeit — sie ist hart erarbeitet oder ein großes Geschenk.",support:""},
-    {max:22,title:"Vorsichtiges Herz",verdict:"Du willst Nähe, aber ein Teil von dir hält die Tür einen Spalt offen — für den Fall der Fälle. Das ist kein Fehler, sondern ein Schutz, den du irgendwann gebraucht hast. Die Frage ist nur: schützt er dich heute noch, oder hält er die Liebe draußen, die du eigentlich willst?",support:""},
-    {max:33,title:"Du liebst gegen die Angst",verdict:"In dir liegt eine tiefe Angst, nicht genug zu sein oder verlassen zu werden — und sie steuert mehr, als dir bewusst ist. Du klammerst oder stößt weg, du versteckst das Echte, du hältst es kaum aus, wenn dich jemand gut behandelt. Das kommt fast immer aus einer Zeit, in der Liebe an Bedingungen geknüpft war. Du bist nicht zu viel und nicht zu wenig.",support:"<b>Ein Gedanke:</b> Diese Muster sind erlernt — und alles Erlernte lässt sich verändern. Wenn dich das hier getroffen hat, kann ein Gespräch mit einem Therapeuten erstaunlich viel lösen."},
-    {max:45,title:"Liebe fühlt sich gefährlich an",verdict:"Für dich ist Nähe mit Angst verknüpft, nicht mit Geborgenheit. Du lässt dich nicht richtig lieben, weil dich ein Teil glaubt, du seist es nicht wert — oder weil Liebe dir früher wehgetan hat. Das ist einer der einsamsten Orte überhaupt, und du hast ihn dir nicht ausgesucht. Du verdienst Liebe, die bleibt. Auch wenn du es gerade nicht glaubst.",support:"<b>Du musst das nicht allein tragen.</b> Bindungsmuster aus der Kindheit lassen sich aufarbeiten. Eine Therapie ist kein Zeichen von Schwäche, sondern der mutigste Schritt, den man gehen kann. Bei akuter seelischer Not: Telefonseelsorge 0800 1110111, kostenlos & anonym."}
-  ]
-},
-{
-  id:"kindheit",
-  title:"Schwere Kindheit",
-  teaser:"Was die Zeit von damals heute noch in dir bewegt.",
-  accent:"#5b7a9d", soft:"rgba(91,122,157,.16)",
-  questions:[
-    {q:"Hast du dich als Kind sicher gefühlt zu Hause?",a:[["Ja, immer",0],["Meistens",1],["Selten",2],["Fast nie",3]]},
-    {q:"Konntest du als Kind über Gefühle sprechen?",a:[["Offen",0],["Ein bisschen",1],["Kaum",2],["Gefühle waren tabu",3]]},
-    {q:"Wurdest du getröstet, wenn du traurig warst?",a:[["Immer",0],["Meistens",1],["Selten",2],["Ich war damit allein",3]]},
-    {q:"Musstest du früh „erwachsen” sein?",a:[["Nein",0],["Ein wenig",1],["Ziemlich",2],["Ich hatte keine Wahl",3]]},
-    {q:"Wie wurde mit Wut oder Streit umgegangen?",a:[["Ruhig, klärend",0],["Mal lauter",1],["Oft bedrohlich",2],["Mit Angst und Eskalation",3]]},
-    {q:"Hattest du das Gefühl, gesehen zu werden, wie du bist?",a:[["Ja",0],["Manchmal",1],["Selten",2],["Nie wirklich",3]]},
-    {q:"Musstest du Erwartungen erfüllen, um Liebe zu bekommen?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Liebe war immer verdient",3]]},
-    {q:"Gab es jemanden, dem du vollständig vertrauen konntest?",a:[["Ja",0],["Eine Person",1],["Kaum jemand",2],["Niemanden",3]]},
-    {q:"Wie oft hast du dich als Kind allein gefühlt?",a:[["Selten",0],["Manchmal",1],["Oft",2],["Fast immer",3]]},
-    {q:"Wurden deine Grenzen respektiert?",a:[["Ja",0],["Meistens",1],["Selten",2],["Ich hatte keine",3]]},
-    {q:"Hast du gelernt, deine Bedürfnisse zu verstecken?",a:[["Nein",0],["Ein bisschen",1],["Ja",2],["Ich kenne sie bis heute kaum",3]]},
-    {q:"Wie denkst du heute an dein jüngeres Ich?",a:[["Mit Wärme",0],["Gemischt",1],["Mit Mitleid",2],["Ich vermeide es",3]]},
-    {q:"Trägst du eine Wachsamkeit in dir, die nie ganz abschaltet?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Ständig, seit immer",3]]},
-    {q:"Glaubst du, du warst als Kind ein Problem?",a:[["Nein",0],["Manchmal dachte ich das",1],["Oft",2],["Ich glaube es bis heute",3]]},
-    {q:"Wie viel von damals trägst du noch mit dir?",a:[["Kaum etwas",0],["Ein bisschen",1],["Einiges",2],["Es bestimmt mein Leben",3]]}
-  ],
-  results:[
-    {max:11,title:"Du hattest Boden unter den Füßen",verdict:"Deine Kindheit gab dir etwas Kostbares: das Grundgefühl, sicher und gewollt zu sein. Das heißt nicht, dass alles perfekt war — aber du hattest genug Halt, um dich zu entwickeln. Dieses Fundament trägt dich bis heute, oft ohne dass du es merkst.",support:""},
-    {max:22,title:"Ein paar offene Stellen",verdict:"Nicht alles war leicht. Es gab Momente, in denen du dich allein gefühlt hast oder dich anpassen musstest. Solche Stellen hinterlassen feine Spuren — vielleicht in der Art, wie du heute mit Nähe oder Konflikten umgehst. Nichts davon ist dramatisch, aber es lohnt sich, hinzuschauen.",support:""},
-    {max:33,title:"Du hast früh viel getragen",verdict:"Deine Antworten zeigen ein Kind, das oft allein war, sich Liebe verdienen musste oder schnell erwachsen werden sollte. Diese frühe Wachsamkeit, das Verstecken von Bedürfnissen — das war damals überlebenswichtig. Heute ist es oft eine Last. Was du in dir trägst, ist nicht deine Schuld, aber es darf deine Verantwortung werden, es abzulegen.",support:"<b>Ein Gedanke:</b> Was als Kind passiert ist, war nie deine Schuld. Die Spuren von früher lassen sich verstehen und heilen — oft mit therapeutischer Begleitung. Das jüngere Ich in dir hätte das verdient."},
-    {max:45,title:"Das Kind in dir braucht Schutz",verdict:"Was du beschreibst, klingt nach einer Kindheit, in der Sicherheit, Trost und bedingungslose Liebe gefehlt haben. Dass du bis heute glaubst, ein Problem gewesen zu sein, bricht das Herz — denn kein Kind ist ein Problem. Du hast als Kind getragen, was kein Kind tragen sollte. Dass du heute hier bist und hinsiehst, ist schon ein Akt von Mut.",support:"<b>Bitte sei sanft mit dir.</b> Frühe Wunden lassen sich heilen, aber selten allein. Ein traumasensibler Therapeut kann dir helfen, das jüngere Ich endlich zu schützen. Bei akuter seelischer Not: Telefonseelsorge 0800 1110111 — kostenlos, anonym, immer erreichbar."}
-  ]
-},
-{
-  id:"einsamkeit",
-  title:"Einsamkeit",
-  teaser:"Wie allein du dich fühlst — auch unter Menschen.",
-  accent:"#7c6f9e", soft:"rgba(124,111,158,.16)",
-  questions:[
-    {q:"Wie oft fühlst du dich einsam?",a:[["Selten",0],["Ab und zu",1],["Oft",2],["Fast immer",3]]},
-    {q:"Hast du jemanden, den du nachts um 3 Uhr anrufen könntest?",a:[["Mehrere",0],["Eine Person",1],["Vielleicht eine",2],["Niemanden",3]]},
-    {q:"Fühlst du dich auch in Gesellschaft allein?",a:[["Nie",0],["Manchmal",1],["Oft",2],["Gerade dann am meisten",3]]},
-    {q:"Wie ehrlich kennen dich die Menschen um dich herum?",a:[["Richtig gut",0],["Ziemlich",1],["Nur die Oberfläche",2],["Niemand kennt das Echte",3]]},
-    {q:"Wann hast du dich zuletzt wirklich verstanden gefühlt?",a:[["Vor Kurzem",0],["Vor einer Weile",1],["Lange her",2],["Kann mich nicht erinnern",3]]},
-    {q:"Wie reagierst du, wenn dich jemand fragt, wie's dir geht?",a:[["Ehrlich",0],["Meistens „gut”",1],["Immer „gut”",2],["Ich winke ab",3]]},
-    {q:"Ziehst du dich zurück, wenn es dir schlecht geht?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Immer — ich verschwinde",3]]},
-    {q:"Hast du das Gefühl, irgendwo dazuzugehören?",a:[["Ja",0],["Meistens",1],["Selten",2],["Nirgendwo",3]]},
-    {q:"Wie oft meldet sich jemand einfach so bei dir?",a:[["Oft",0],["Manchmal",1],["Selten",2],["Ich melde mich immer zuerst",3]]},
-    {q:"Glaubst du, du würdest jemandem fehlen?",a:[["Ja, vielen",0],["Ein paar Menschen",1],["Vielleicht einer",2],["Eher nicht",3]]},
-    {q:"Wie fühlt sich ein freier Abend allein an?",a:[["Entspannend",0],["Okay",1],["Etwas leer",2],["Unerträglich",3]]},
-    {q:"Tust du so, als ginge es dir besser, als es geht?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Ständig",3]]},
-    {q:"Hast du Angst, anderen zur Last zu fallen?",a:[["Nein",0],["Manchmal",1],["Oft",2],["Deshalb sage ich nichts",3]]},
-    {q:"Wie verbunden fühlst du dich mit deinem Leben?",a:[["Sehr",0],["Ziemlich",1],["Wenig",2],["Gar nicht",3]]},
-    {q:"Ehrlich: wann hast du das letzte Mal gesagt, dass du dich einsam fühlst?",a:[["Kürzlich",0],["Vor Längerem",1],["Sehr lange her",2],["Noch nie",3]]}
-  ],
-  results:[
-    {max:11,title:"Du bist verbunden",verdict:"Du hast Menschen, bei denen du echt sein kannst, und ein Gefühl von Zugehörigkeit. Alleinsein ist für dich nicht dasselbe wie Einsamkeit — du kannst beides. Das ist ein stiller Reichtum, der leicht übersehen wird. Pflege die Verbindungen, die dich tragen.",support:""},
-    {max:22,title:"Mehr allein als du zugibst",verdict:"Nach außen wirkt vieles in Ordnung, aber es gibt Abende, an denen die Leere durchkommt. Du funktionierst, aber fühlst dich nicht immer wirklich gesehen. Das ist eine leise Einsamkeit, die viele kennen und kaum jemand ausspricht. Vielleicht wäre der nächste Schritt, einem Menschen etwas Echtes zu zeigen.",support:""},
-    {max:33,title:"Du trägst es allein",verdict:"Du hast gelernt, „mir geht's gut” zu sagen, während innen etwas anderes los ist. Du ziehst dich zurück, meldest dich zuerst oder gar nicht, und hast Angst, jemandem zur Last zu fallen. Diese Einsamkeit ist nicht, weil mit dir etwas nicht stimmt — sondern weil du dich seit Langem versteckst. Menschen können dich nur erreichen, wenn du dich zeigst.",support:"<b>Ein kleiner Schritt:</b> Sag einem Menschen diese Woche einen echten Satz darüber, wie es dir wirklich geht. Es fühlt sich riskant an — und ändert oft mehr als alles andere."},
-    {max:45,title:"Tiefe Einsamkeit",verdict:"Was du beschreibst, ist eine Einsamkeit, die weh tut — niemanden für 3 Uhr nachts, das Gefühl, nirgends dazuzugehören, der Glaube, niemandem zu fehlen. Bitte hör mir hier kurz zu: Dieser Glaube lügt. Einsamkeit verzerrt, wie wir uns selbst sehen, und macht uns kleiner, als wir sind. Du bist nicht unsichtbar, auch wenn es sich so anfühlt.",support:"<b>Du musst da nicht allein durch.</b> Wenn die Einsamkeit schwer wird, ist die Telefonseelsorge rund um die Uhr für dich da: 0800 1110111 — kostenlos und anonym. Mit jemandem zu reden ist keine Last. Es ist genau das, wofür Menschen da sind."}
-  ]
-}
-];
-
-/* ============================================================
-   LOGIK
-   ============================================================ */
-let current=null, qIndex=0, score=0;
-
-function setAccent(accent,soft){
-  document.documentElement.style.setProperty('--accent',accent);
-  document.documentElement.style.setProperty('--accent-soft',soft);
-}
-
-function buildHome(){
-  const c=document.getElementById('cards');
-  c.innerHTML='';
-  QUIZZES.forEach((quiz,i)=>{
-    const div=document.createElement('div');
-    div.className='card';
-    div.onclick=()=>startQuiz(i);
-    div.innerHTML=`
-      <div class="bar" style="background:${quiz.accent}"></div>
-      <div class="num">0${i+1}</div>
-      <h2>${quiz.title}</h2>
-      <p>${quiz.teaser}</p>
-      <div class="arrow">→</div>`;
-    c.appendChild(div);
-  });
-}
-
-function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('home').style.display='none';
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-}
-
-function goHome(){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('home').style.display='block';
-  setAccent('#d4a04c','rgba(212,160,76,.14)');
-  window.scrollTo(0,0);
-}
-
-function startQuiz(i){
-  current=QUIZZES[i];
-  qIndex=0;score=0;
-  setAccent(current.accent,current.soft);
-  show('quiz');
-  renderQ();
-}
-
-function renderQ(){
-  const q=current.questions[qIndex];
-  document.getElementById('count').textContent=`Frage ${qIndex+1} / ${current.questions.length}`;
-  document.getElementById('bar').style.width=`${(qIndex/current.questions.length)*100}%`;
-  const title=document.getElementById('qtitle');
-  title.textContent=q.q;title.classList.remove('q-anim');void title.offsetWidth;title.classList.add('q-anim');
-  const opts=document.getElementById('opts');
-  opts.innerHTML='';
-  q.a.forEach((ans,idx)=>{
-    const b=document.createElement('button');
-    b.className='opt q-anim';
-    b.style.animationDelay=`${0.06*idx+0.05}s`;
-    b.textContent=ans[0];
-    b.onclick=()=>pick(b,ans[1]);
-    opts.appendChild(b);
-  });
-}
-
-function pick(btn,points){
-  btn.classList.add('pick');
-  score+=points;
-  setTimeout(()=>{
-    qIndex++;
-    if(qIndex<current.questions.length){renderQ();}
-    else{showResult();}
-  },230);
-}
-
-function showResult(){
-  document.getElementById('bar').style.width='100%';
-  const max=current.questions.length*3;
-  const pct=Math.round((score/max)*100);
-  const res=current.results.find(r=>score<=r.max)||current.results[current.results.length-1];
-
-  document.getElementById('rTopic').textContent=current.title+' · Dein Ergebnis';
-  document.getElementById('rTitle').textContent=res.title;
-  document.getElementById('rVerdict').textContent=res.verdict;
-  const sup=document.getElementById('rSupport');
-  if(res.support){sup.style.display='block';sup.innerHTML=res.support;}
-  else{sup.style.display='none';}
-
-  show('resultScreen');
-  // animate ring + number
-  const ring=document.getElementById('ring');
-  const circ=2*Math.PI*66;
-  ring.style.strokeDasharray=circ;
-  ring.style.strokeDashoffset=circ;
-  setTimeout(()=>{ring.style.strokeDashoffset=circ-(circ*pct/100);},80);
-  let n=0;const valEl=document.getElementById('rVal');
-  const step=Math.max(1,Math.round(pct/40));
-  const iv=setInterval(()=>{n+=step;if(n>=pct){n=pct;clearInterval(iv);}valEl.textContent=n+'%';},22);
-}
-
-function restart(){startQuiz(QUIZZES.indexOf(current));}
-
-function shareResult(){
-  const res=current.results.find(r=>score<=r.max)||current.results[current.results.length-1];
-  const text=`Mein Ergebnis beim "${current.title}"-Test: ${res.title}. Mach den Test selbst:`;
-  if(navigator.share){
-    navigator.share({title:'Echt jetzt?',text:text,url:location.href}).catch(()=>{});
-  }else{
-    navigator.clipboard.writeText(text+' '+location.href).then(()=>{
-      alert('Ergebnis kopiert — füg es in deine Bio oder Story ein.');
-    }).catch(()=>{alert(text);});
+// ── Page routing ──
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  // Close mobile nav if open
+  const mob = document.getElementById('mobileNav');
+  if (mob) mob.classList.remove('open');
 }
 
-buildHome();
+// ── Mobile nav ──
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+function toggleSubMenu(el) {
+  const sub = el.querySelector('.mob-sub');
+  if (!sub) return;
+  sub.classList.toggle('open');
+}
+
+function mobNav(id) {
+  document.getElementById('mobileNav').classList.remove('open');
+  show(id);
+}
+
+// ── Contact modal ──
+function openContact() {
+  const m = document.getElementById('contactModal');
+  m.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeContact() {
+  document.getElementById('contactModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = '✓ Anfrage gesendet!';
+  btn.style.background = '#3a6b33';
+  btn.disabled = true;
+  setTimeout(() => {
+    closeContact();
+    btn.textContent = 'Anfrage absenden';
+    btn.style.background = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 2200);
+}
+
+// Close modal on backdrop click
+document.getElementById('contactModal').addEventListener('click', function(e) {
+  if (e.target === this) closeContact();
+});
+
+// Keyboard ESC to close modal
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeContact();
+});
 </script>
 </body>
 </html>
